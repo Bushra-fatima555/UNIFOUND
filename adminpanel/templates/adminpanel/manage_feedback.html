@@ -9,284 +9,548 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
+        :root {
+            --burgundy: #351C2B;
+            --rose: #B76E79;
+            --beige: #F3E9DC;
+            --mauve: #70404F;
+            --white: #FFFFFF;
+            --light-rose: #F8EDEF;
+            --border: #E8D9D5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background: #F7F3EA;
-            color: #405443;
-            font-family: Arial, sans-serif;
+            margin: 0;
+            background: var(--beige);
+            color: var(--burgundy);
+            font-family: 'Poppins', sans-serif;
         }
 
         .sidebar {
-            background: #E5EBDD;
+            background: var(--burgundy);
+            width: 260px;
             min-height: 100vh;
-            padding: 25px 15px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 32px 20px;
+            box-shadow: 4px 0 20px rgba(53, 28, 43, 0.12);
+            z-index: 100;
         }
 
-        .sidebar h3 {
-            color: #526B56;
-            font-weight: bold;
-            margin-bottom: 30px;
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            font-weight: 700;
+            color: white;
+            text-align: center;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .brand-subtitle {
+            text-align: center;
+            color: #D9B8B9;
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-bottom: 38px;
         }
 
         .sidebar a {
             display: block;
-            color: #405443;
+            color: #E8D9DC;
             text-decoration: none;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 8px;
+            padding: 13px 15px;
+            border-radius: 10px;
+            margin-bottom: 9px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: 0.3s ease;
         }
 
         .sidebar a:hover,
         .sidebar a.active {
-            background: #A3B18A;
+            background: var(--rose);
             color: white;
+            transform: translateX(4px);
+        }
+
+        .sidebar form {
+            margin-top: 8px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            display: block;
+            text-align: left;
+            color: #E8D9DC !important;
+            padding: 13px 15px !important;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: var(--rose);
+            color: white !important;
+            transform: translateX(4px);
         }
 
         .main-content {
-            padding: 35px;
+            margin-left: 260px;
+            padding: 40px;
+        }
+
+        .top-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--burgundy);
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #8B6C75;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .heading-tag {
+            background: var(--burgundy);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-size: 11px;
+            letter-spacing: 1px;
         }
 
         .content-card {
             background: white;
-            border-radius: 15px;
-            padding: 25px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            border-radius: 17px;
+            padding: 27px;
+            box-shadow: 0 5px 22px rgba(53, 28, 43, 0.06);
+            border: 1px solid rgba(183, 110, 121, 0.12);
         }
 
-        .table thead {
-            background: #E5EBDD;
-            color: #405443;
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--burgundy);
+            font-size: 22px;
+            font-weight: 700;
         }
 
-        .table th,
+        .form-control,
+        .form-select {
+            border: 1px solid var(--border);
+            padding: 12px 13px;
+            border-radius: 9px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            color: var(--burgundy);
+            background-color: #FFFCFA;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--rose);
+            box-shadow: 0 0 0 3px rgba(183, 110, 121, 0.12);
+        }
+
+        .btn-search {
+            background: var(--burgundy);
+            color: white;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-search:hover {
+            background: var(--rose);
+            color: white;
+        }
+
+        .table-responsive {
+            border-radius: 10px;
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            background: var(--burgundy);
+            color: white;
+            padding: 16px 14px;
+            font-size: 11px;
+            font-weight: 600;
+            border: none;
+            white-space: nowrap;
+        }
+
+        .table thead th:first-child {
+            border-radius: 9px 0 0 0;
+        }
+
+        .table thead th:last-child {
+            border-radius: 0 9px 0 0;
+        }
+
         .table td {
-            padding: 14px;
+            padding: 16px 14px;
             vertical-align: middle;
+            color: #624B55;
+            font-size: 12px;
+            border-bottom: 1px solid #F1E7E5;
+        }
+
+        .table tbody tr:hover {
+            background: #FFFAF9;
+        }
+
+        .student-name {
+            color: var(--burgundy);
+            font-weight: 600;
+        }
+
+        .subject-text {
+            color: var(--mauve);
+            font-weight: 600;
         }
 
         .rating {
             color: #A47B25;
-            font-weight: bold;
+            font-weight: 700;
+            white-space: nowrap;
         }
 
-        .btn-search {
-            background: #71866A;
-            color: white;
+        .rating-star {
+            color: var(--rose);
         }
 
-        .btn-search:hover {
-            background: #526B56;
-            color: white;
+        .feedback-message {
+            min-width: 200px;
+            max-width: 300px;
+            white-space: normal;
+            line-height: 1.7;
+        }
+
+        .date-text {
+            white-space: nowrap;
+            color: #8B6C75;
         }
 
         .btn-delete {
-            background: #9B5148;
-            color: white;
+            background: #F7E1E4;
+            color: #913F50;
+            border: 1px solid #E7C9D0;
+            border-radius: 7px;
+            padding: 7px 13px;
+            font-size: 11px;
+            font-weight: 600;
+            transition: 0.3s;
         }
 
         .btn-delete:hover {
-            background: #783D36;
+            background: #913F50;
             color: white;
         }
 
         .empty-message {
             text-align: center;
-            padding: 35px;
-            color: #71866A;
+            padding: 40px !important;
+            color: #967B83 !important;
+            font-size: 13px !important;
+        }
+
+        .alert-success {
+            background: #F1E7EA;
+            border: 1px solid #E5CBD1;
+            color: var(--burgundy);
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        .table-footer {
+            color: #967B83;
+            font-size: 11px;
+            margin-top: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                min-height: auto;
+                padding: 22px 18px;
+            }
+
+            .brand {
+                font-size: 25px;
+            }
+
+            .brand-subtitle {
+                margin-bottom: 20px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 22px 15px;
+            }
+
+            .page-title {
+                font-size: 28px;
+            }
+
+            .content-card {
+                padding: 18px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<div class="container-fluid">
-    <div class="row">
+<!-- Sidebar -->
+<div class="sidebar">
 
-        <!-- Sidebar -->
-        <div class="col-md-2 sidebar">
+    <h2 class="brand">UNIFOUND</h2>
+    <p class="brand-subtitle">CAMPUS CARE</p>
 
-            <h3>UNIFOUND</h3>
+    <a href="{% url 'dashboard' %}">
+        Dashboard
+    </a>
 
-            <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'manage_students' %}">
+        Student Management
+    </a>
 
-            <a href="{% url 'manage_students' %}">
-                Student Management
-            </a>
+    <a href="{% url 'manage_reports' %}">
+        Report Management
+    </a>
 
-            <a href="{% url 'manage_reports' %}">
-                Report Management
-            </a>
+    <a href="{% url 'manage_claims' %}">
+        Manage Claims
+    </a>
 
-            <a href="{% url 'manage_claims' %}">
-                Manage Claims
-            </a>
+    <a href="{% url 'manage_feedback' %}" class="active">
+        Feedback Management
+    </a>
 
-            <a href="{% url 'manage_feedback' %}" class="active">
-                Feedback Management
-            </a>
+    <a href="/admin/">
+        Django Administration
+    </a>
 
-            <a href="/admin/">Django Admin</a>
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit"
+                class="btn btn-link text-decoration-none logout-btn">
+            Logout
+        </button>
+    </form>
 
-            <form method="POST" action="{% url 'logout' %}">
-                {% csrf_token %}
-                <button type="submit"
-                        class="btn btn-link text-decoration-none text-dark">
-                    Logout
-                </button>
-            </form>
+</div>
 
-        </div>
 
-        <!-- Main Content -->
-        <div class="col-md-10 main-content">
+<!-- Main Content -->
+<div class="main-content">
 
-            <h2 class="mb-2">Feedback Management</h2>
-
-            <p class="text-muted mb-4">
+    <div class="top-heading">
+        <div>
+            <h1 class="page-title">Feedback Management</h1>
+            <p class="subtitle">
                 View and manage feedback submitted by students.
             </p>
+        </div>
 
-            {% if messages %}
-                {% for message in messages %}
-                    <div class="alert alert-success">
-                        {{ message }}
-                    </div>
-                {% endfor %}
-            {% endif %}
+        <div class="heading-tag">
+            ADMIN PANEL
+        </div>
+    </div>
 
-            <div class="content-card">
 
-                <!-- Search and Filter -->
-                <form method="GET" class="row g-3 mb-4">
-
-                    <div class="col-md-6">
-                        <input
-                            type="text"
-                            name="search"
-                            class="form-control"
-                            placeholder="Search subject, message or student..."
-                            value="{{ search_query }}"
-                        >
-                    </div>
-
-                    <div class="col-md-3">
-                        <select name="rating" class="form-select">
-                            <option value="">All Ratings</option>
-
-                            <option value="1"
-                                {% if selected_rating == '1' %}selected{% endif %}>
-                                1 - Poor
-                            </option>
-
-                            <option value="2"
-                                {% if selected_rating == '2' %}selected{% endif %}>
-                                2 - Fair
-                            </option>
-
-                            <option value="3"
-                                {% if selected_rating == '3' %}selected{% endif %}>
-                                3 - Good
-                            </option>
-
-                            <option value="4"
-                                {% if selected_rating == '4' %}selected{% endif %}>
-                                4 - Very Good
-                            </option>
-
-                            <option value="5"
-                                {% if selected_rating == '5' %}selected{% endif %}>
-                                5 - Excellent
-                            </option>
-                        </select>
-                    </div>
-
-                    <div class="col-md-3">
-                        <button type="submit" class="btn btn-search w-100">
-                            Search / Filter
-                        </button>
-                    </div>
-
-                </form>
-
-                <!-- Feedback Table -->
-                <div class="table-responsive">
-
-                    <table class="table table-hover">
-
-                        <thead>
-                            <tr>
-                                <th>#</th>
-                                <th>Student</th>
-                                <th>Subject</th>
-                                <th>Rating</th>
-                                <th>Message</th>
-                                <th>Date</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-
-                            {% for feedback in feedbacks %}
-
-                            <tr>
-                                <td>{{ forloop.counter }}</td>
-
-                                <td>{{ feedback.user.username }}</td>
-
-                                <td>{{ feedback.subject }}</td>
-
-                                <td class="rating">
-                                    {{ feedback.rating }}/5
-                                </td>
-
-                                <td style="min-width: 200px;">
-                                    {{ feedback.message|truncatechars:80 }}
-                                </td>
-
-                                <td>
-                                    {{ feedback.created_at|date:"d M Y" }}
-                                </td>
-
-                                <td>
-                                    <form method="POST"
-                                          action="{% url 'delete_feedback' feedback.id %}"
-                                          onsubmit="return confirm('Are you sure you want to delete this feedback?');">
-
-                                        {% csrf_token %}
-
-                                        <button type="submit"
-                                                class="btn btn-delete btn-sm">
-                                            Delete
-                                        </button>
-
-                                    </form>
-                                </td>
-                            </tr>
-
-                            {% empty %}
-
-                            <tr>
-                                <td colspan="7" class="empty-message">
-                                    No feedback available yet.
-                                </td>
-                            </tr>
-
-                            {% endfor %}
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
+    <!-- Success Messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
+        {% endfor %}
+    {% endif %}
+
+
+    <!-- Feedback Card -->
+    <div class="content-card">
+
+        <h4 class="section-title mb-4">Student Feedback</h4>
+
+
+        <!-- Search and Filter -->
+        <form method="GET" class="row g-3 mb-4">
+
+            <div class="col-md-6">
+                <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search subject, message or student..."
+                    value="{{ search_query }}"
+                >
+            </div>
+
+            <div class="col-md-3">
+                <select name="rating" class="form-select">
+
+                    <option value="">All Ratings</option>
+
+                    <option value="1"
+                        {% if selected_rating == '1' %}selected{% endif %}>
+                        1 - Poor
+                    </option>
+
+                    <option value="2"
+                        {% if selected_rating == '2' %}selected{% endif %}>
+                        2 - Fair
+                    </option>
+
+                    <option value="3"
+                        {% if selected_rating == '3' %}selected{% endif %}>
+                        3 - Good
+                    </option>
+
+                    <option value="4"
+                        {% if selected_rating == '4' %}selected{% endif %}>
+                        4 - Very Good
+                    </option>
+
+                    <option value="5"
+                        {% if selected_rating == '5' %}selected{% endif %}>
+                        5 - Excellent
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <button type="submit" class="btn-search w-100">
+                    Search / Filter
+                </button>
+            </div>
+
+        </form>
+
+
+        <!-- Feedback Table -->
+        <div class="table-responsive">
+
+            <table class="table table-hover">
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Student</th>
+                        <th>Subject</th>
+                        <th>Rating</th>
+                        <th>Message</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for feedback in feedbacks %}
+
+                    <tr>
+
+                        <td>{{ forloop.counter }}</td>
+
+                        <td class="student-name">
+                            {{ feedback.user.username }}
+                        </td>
+
+                        <td class="subject-text">
+                            {{ feedback.subject }}
+                        </td>
+
+                        <td class="rating">
+                            <span class="rating-star">★</span>
+                            {{ feedback.rating }}/5
+                        </td>
+
+                        <td class="feedback-message">
+                            {{ feedback.message|truncatechars:80 }}
+                        </td>
+
+                        <td class="date-text">
+                            {{ feedback.created_at|date:"d M Y" }}
+                        </td>
+
+                        <td>
+
+                            <form method="POST"
+                                  action="{% url 'delete_feedback' feedback.id %}"
+                                  onsubmit="return confirm('Are you sure you want to delete this feedback?');">
+
+                                {% csrf_token %}
+
+                                <button type="submit" class="btn btn-delete btn-sm">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="7" class="empty-message">
+                            No feedback available yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
 
         </div>
 
+        <p class="table-footer">
+            UNIFOUND · Campus Lost & Found Management System
+        </p>
+
     </div>
+
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

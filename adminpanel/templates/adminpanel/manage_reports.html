@@ -9,129 +9,281 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
+        :root {
+            --burgundy: #351C2B;
+            --rose: #B76E79;
+            --beige: #F3E9DC;
+            --mauve: #70404F;
+            --white: #FFFFFF;
+            --light-rose: #F8EDEF;
+            --border: #E8D9D5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
-            background: #F7F3EA;
-            font-family: Arial, sans-serif;
-            color: #405443;
+            background: var(--beige);
+            font-family: 'Poppins', sans-serif;
+            color: var(--burgundy);
         }
 
         .sidebar {
-            width: 250px;
+            width: 260px;
             min-height: 100vh;
-            background: #E5EBDD;
+            background: var(--burgundy);
             position: fixed;
-            padding: 30px 20px;
+            top: 0;
+            left: 0;
+            padding: 32px 20px;
+            box-shadow: 4px 0 20px rgba(53, 28, 43, 0.12);
+            z-index: 100;
         }
 
-        .sidebar h2 {
-            color: #526B56;
-            font-weight: bold;
-            margin-bottom: 35px;
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            font-weight: 700;
+            color: var(--white);
+            text-align: center;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .brand-subtitle {
+            text-align: center;
+            color: #D9B8B9;
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-bottom: 38px;
         }
 
         .sidebar a {
-            display: block;
+            display: flex;
+            align-items: center;
             text-decoration: none;
-            color: #405443;
+            color: #E8D9DC;
             padding: 13px 15px;
-            margin-bottom: 10px;
-            border-radius: 8px;
+            margin-bottom: 9px;
+            border-radius: 10px;
+            font-size: 13px;
             font-weight: 500;
+            transition: 0.3s ease;
         }
 
         .sidebar a:hover,
         .sidebar a.active {
-            background: #A3B18A;
-            color: white;
+            background: var(--rose);
+            color: var(--white);
+            transform: translateX(4px);
+        }
+
+        .sidebar a.active {
+            box-shadow: 0 5px 14px rgba(183, 110, 121, 0.25);
         }
 
         .main-content {
-            margin-left: 250px;
-            padding: 35px;
+            margin-left: 260px;
+            padding: 40px;
+        }
+
+        .top-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
         }
 
         .page-title {
-            color: #405443;
-            font-weight: bold;
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            font-weight: 700;
+            color: var(--burgundy);
             margin-bottom: 8px;
         }
 
         .subtitle {
-            color: #71866A;
-            margin-bottom: 25px;
+            color: #8B6C75;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .heading-tag {
+            background: var(--burgundy);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 0.5px;
         }
 
         .content-card {
-            background: white;
-            padding: 25px;
-            border-radius: 14px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            background: var(--white);
+            padding: 27px;
+            border-radius: 17px;
+            box-shadow: 0 5px 22px rgba(53, 28, 43, 0.06);
             margin-bottom: 25px;
+            border: 1px solid rgba(183, 110, 121, 0.12);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--burgundy);
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .form-label {
+            font-size: 12px;
+            color: var(--mauve);
+            font-weight: 600;
+            margin-bottom: 8px;
         }
 
         .form-control,
         .form-select {
-            border: 1px solid #D5DDCF;
-            padding: 11px;
-            border-radius: 8px;
+            border: 1px solid var(--border);
+            padding: 12px 13px;
+            border-radius: 9px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            color: var(--burgundy);
+            background-color: #FFFCFA;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--rose);
+            box-shadow: 0 0 0 3px rgba(183, 110, 121, 0.12);
         }
 
         .btn-search {
-            background: #71866A;
+            background: var(--burgundy);
             color: white;
             border: none;
-            padding: 11px 22px;
-            border-radius: 8px;
+            padding: 12px 20px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.3s;
         }
 
         .btn-search:hover {
-            background: #526B56;
+            background: var(--rose);
             color: white;
         }
 
-        .table thead {
-            background: #E5EBDD;
-            color: #405443;
+        .table-responsive {
+            border-radius: 10px;
         }
 
-        .table th,
-        .table td {
-            padding: 14px;
-            vertical-align: middle;
+        .table {
+            margin-bottom: 0;
+            white-space: nowrap;
         }
 
-        .badge-lost {
-            background: #F2D9D3;
-            color: #8A453B;
-        }
-
-        .badge-found {
-            background: #DDE9D7;
-            color: #405D43;
-        }
-
-        .status-badge {
-            background: #E5EBDD;
-            color: #405443;
-        }
-
-        .btn-view {
-            background: #71866A;
+        .table thead th {
+            background: var(--burgundy);
             color: white;
+            padding: 16px 14px;
+            font-size: 11px;
+            font-weight: 600;
             border: none;
         }
 
-        .btn-view:hover {
-            background: #526B56;
+        .table thead th:first-child {
+            border-radius: 9px 0 0 0;
+        }
+
+        .table thead th:last-child {
+            border-radius: 0 9px 0 0;
+        }
+
+        .table td {
+            padding: 16px 14px;
+            vertical-align: middle;
+            color: #624B55;
+            font-size: 12px;
+            border-bottom: 1px solid #F1E7E5;
+        }
+
+        .table tbody tr:hover {
+            background: #FFFAF9;
+        }
+
+        .item-name {
+            color: var(--burgundy);
+            font-weight: 600;
+        }
+
+        .badge {
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .badge-lost {
+            background: #F7E1E4;
+            color: #913F50;
+        }
+
+        .badge-found {
+            background: #E8DCE8;
+            color: #70404F;
+        }
+
+        .status-badge {
+            background: #F3E9DC;
+            color: var(--burgundy);
+        }
+
+        .btn-view {
+            background: var(--rose);
             color: white;
+            border: none;
+            padding: 7px 16px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-view:hover {
+            background: var(--burgundy);
+            color: white;
+        }
+
+        .total-count {
+            color: var(--mauve);
+            background: var(--light-rose);
+            padding: 9px 15px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
         }
 
         .empty-message {
             text-align: center;
-            padding: 35px;
-            color: #71866A;
+            padding: 40px !important;
+            color: #967B83 !important;
+            font-size: 13px !important;
+        }
+
+        .table-footer {
+            color: #967B83;
+            font-size: 11px;
+            margin-top: 18px;
         }
 
         @media (max-width: 768px) {
@@ -139,11 +291,28 @@
                 position: relative;
                 width: 100%;
                 min-height: auto;
+                padding: 22px 18px;
+            }
+
+            .brand {
+                font-size: 25px;
+            }
+
+            .brand-subtitle {
+                margin-bottom: 20px;
             }
 
             .main-content {
                 margin-left: 0;
-                padding: 20px;
+                padding: 22px 15px;
+            }
+
+            .page-title {
+                font-size: 28px;
+            }
+
+            .content-card {
+                padding: 18px;
             }
         }
     </style>
@@ -154,9 +323,12 @@
 <!-- Sidebar -->
 <div class="sidebar">
 
-    <h2>UNIFOUND</h2>
+    <h2 class="brand">UNIFOUND</h2>
+    <p class="brand-subtitle">CAMPUS CARE</p>
 
-    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'dashboard' %}">
+        Dashboard
+    </a>
 
     <a href="{% url 'manage_students' %}">
         Student Management
@@ -184,21 +356,31 @@
 <!-- Main Content -->
 <div class="main-content">
 
-    <h1 class="page-title">Report Management</h1>
+    <div class="top-heading">
+        <div>
+            <h1 class="page-title">Report Management</h1>
+            <p class="subtitle">
+                View, search and manage all Lost and Found reports.
+            </p>
+        </div>
 
-    <p class="subtitle">
-        View, search and manage all Lost and Found reports.
-    </p>
+        <div class="heading-tag">
+            ADMIN PANEL
+        </div>
+    </div>
 
 
     <!-- Search and Filters -->
     <div class="content-card">
 
+        <h4 class="section-title mb-4">Find Reports</h4>
+
         <form method="GET">
 
-            <div class="row g-3">
+            <div class="row g-3 align-items-end">
 
                 <div class="col-lg-4 col-md-6">
+                    <label class="form-label">Search Reports</label>
                     <input
                         type="text"
                         name="search"
@@ -209,6 +391,7 @@
                 </div>
 
                 <div class="col-lg-3 col-md-6">
+                    <label class="form-label">Report Type</label>
                     <select name="item_type" class="form-select">
 
                         <option value="">All Report Types</option>
@@ -227,6 +410,7 @@
                 </div>
 
                 <div class="col-lg-3 col-md-6">
+                    <label class="form-label">Report Status</label>
                     <select name="status" class="form-select">
 
                         <option value="">All Statuses</option>
@@ -275,11 +459,11 @@
     <!-- Reports Table -->
     <div class="content-card">
 
-        <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
 
-            <h4 class="fw-bold mb-0">All Reports</h4>
+            <h4 class="section-title mb-0">All Reports</h4>
 
-            <span class="text-muted">
+            <span class="total-count">
                 Total: {{ reports|length }} reports
             </span>
 
@@ -307,7 +491,7 @@
 
                     <tr>
 
-                        <td class="fw-semibold">
+                        <td class="item-name">
                             {{ report.item_name }}
                         </td>
 
@@ -334,7 +518,7 @@
                         <td>
                             <a
                                 href="{% url 'report_details' report.id %}"
-                                class="btn btn-sm btn-view"
+                                class="btn-view"
                             >
                                 View
                             </a>
@@ -357,6 +541,10 @@
             </table>
 
         </div>
+
+        <p class="table-footer">
+            UNIFOUND · Campus Lost & Found Management System
+        </p>
 
     </div>
 

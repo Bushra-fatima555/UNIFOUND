@@ -4,9 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Claim Requests | UniFind</title>
+    <title>Claim Requests | UNIFOUND</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --burgundy: #351C2B;
+            --rose: #B76E79;
+            --beige: #F3E9DC;
+            --mauve: #70404F;
+            --text: #49343D;
+            --muted: #887780;
+            --white: #FFFFFF;
+            --border: #E8D8D0;
+            --green: #527B5D;
+            --red: #A34E49;
+        }
+
         * {
             box-sizing: border-box;
         }
@@ -14,68 +31,254 @@
         body {
             margin: 0;
             padding: 40px 20px;
-            font-family: Arial, sans-serif;
-            background: #f5f3e9;
-            color: #304b3e;
+            font-family: 'DM Sans', sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(183,110,121,0.14), transparent 35%),
+                var(--beige);
+            color: var(--text);
+            min-height: 100vh;
         }
 
         .container {
-            max-width: 850px;
-            margin: 30px auto;
+            max-width: 900px;
+            margin: 15px auto;
         }
 
-        h2 {
-            color: #315c45;
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 35px;
         }
 
-        .claim-card {
-            background: white;
-            padding: 25px;
-            margin: 20px 0;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
-        }
-
-        .status {
-            color: #527b5d;
-            font-weight: bold;
-        }
-
-        .claim-message {
-            background: #f5f7f0;
-            padding: 15px;
-            border-radius: 8px;
-            margin: 15px 0;
-        }
-
-        button {
-            padding: 10px 18px;
-            border: none;
-            border-radius: 7px;
-            cursor: pointer;
-            color: white;
-            margin-right: 8px;
-        }
-
-        .approve {
-            background: #527b5d;
-        }
-
-        .reject {
-            background: #b65c52;
-        }
-
-        .back {
-            display: inline-block;
-            margin-top: 20px;
-            color: #315c45;
+        .logo {
+            color: var(--burgundy);
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
             text-decoration: none;
         }
 
-        .empty {
-            background: white;
-            padding: 20px;
+        .logo span {
+            color: var(--rose);
+        }
+
+        .back {
+            color: var(--mauve);
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .back:hover {
+            color: var(--rose);
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: var(--rose);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        h2 {
+            color: var(--burgundy);
+            font-family: 'Playfair Display', serif;
+            font-size: 37px;
+            margin: 12px 0;
+        }
+
+        .heading-line {
+            width: 55px;
+            height: 3px;
+            background: var(--rose);
             border-radius: 10px;
+            margin: 15px auto;
+        }
+
+        .item-heading {
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .item-heading strong {
+            color: var(--burgundy);
+            font-size: 16px;
+        }
+
+        .claim-card {
+            background: var(--white);
+            padding: 27px;
+            margin: 20px 0;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(53,28,43,0.06);
+            transition: 0.3s;
+        }
+
+        .claim-card:hover {
+            box-shadow: 0 12px 30px rgba(53,28,43,0.10);
+            transform: translateY(-2px);
+        }
+
+        .claim-card h3 {
+            color: var(--burgundy);
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin: 0 0 20px;
+        }
+
+        .student-info {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .student-info strong {
+            color: var(--burgundy);
+        }
+
+        .claim-message {
+            background: #F8F0EA;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--rose);
+            padding: 17px;
+            border-radius: 9px;
+            margin: 12px 0 18px;
+            color: var(--text);
+            font-size: 13px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .status-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .status-row strong {
+            color: var(--burgundy);
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 13px;
+            border-radius: 20px;
+            background: #F8E9DC;
+            color: var(--mauve);
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        button {
+            padding: 11px 21px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .approve {
+            background: var(--green);
+        }
+
+        .approve:hover {
+            background: #3E6348;
+            transform: translateY(-2px);
+        }
+
+        .reject {
+            background: var(--red);
+        }
+
+        .reject:hover {
+            background: #843B38;
+            transform: translateY(-2px);
+        }
+
+        .empty {
+            background: var(--white);
+            padding: 40px 25px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(53,28,43,0.05);
+        }
+
+        .empty-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .empty h3 {
+            color: var(--burgundy);
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 13px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+            }
+
+            h2 {
+                font-size: 31px;
+            }
+
+            .claim-card {
+                padding: 21px 17px;
+            }
+
+            form {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
         }
     </style>
 </head>
@@ -84,9 +287,25 @@
 
 <div class="container">
 
-    <h2>Claim Requests</h2>
+    <div class="topbar">
+        <a href="/" class="logo">UNIFOUND<span>.</span></a>
 
-    <h3>Item: {{ item.item_name }}</h3>
+        <a href="{% url 'item_detail' item.id %}" class="back">
+            ← Back to Item
+        </a>
+    </div>
+
+    <div class="page-heading">
+        <span class="eyebrow">CAMPUS LOST & FOUND</span>
+        <h2>Claim Requests</h2>
+        <div class="heading-line"></div>
+    </div>
+
+    <div class="item-heading">
+        Reviewing requests for:
+        <br>
+        <strong>{{ item.item_name }}</strong>
+    </div>
 
     {% for claim in claims %}
 
@@ -94,23 +313,23 @@
 
             <h3>Claim Request #{{ claim.id }}</h3>
 
-            <p>
+            <p class="student-info">
                 <strong>Student:</strong>
                 {{ claim.claimant.username }}
             </p>
 
-            <p>
-                <strong>Message:</strong>
+            <p class="student-info">
+                <strong>Claim Message:</strong>
             </p>
 
             <div class="claim-message">
                 {{ claim.claim_message }}
             </div>
 
-            <p>
+            <div class="status-row">
                 <strong>Status:</strong>
                 <span class="status">{{ claim.get_status_display }}</span>
-            </p>
+            </div>
 
             {% if claim.status == 'PENDING' %}
 
@@ -122,14 +341,14 @@
                             name="action"
                             value="approve"
                             class="approve">
-                        Approve
+                        ✓ Approve Claim
                     </button>
 
                     <button type="submit"
                             name="action"
                             value="reject"
                             class="reject">
-                        Reject
+                        ✕ Reject Claim
                     </button>
                 </form>
 
@@ -140,14 +359,19 @@
     {% empty %}
 
         <div class="empty">
-            No claim requests have been submitted for this item yet.
+            <div class="empty-icon">♡</div>
+            <h3>No Claim Requests Yet</h3>
+            <p>
+                No students have submitted claim requests
+                for this item yet.
+            </p>
         </div>
 
     {% endfor %}
 
-    <a href="{% url 'item_detail' item.id %}" class="back">
-        ← Back to Item Details
-    </a>
+    <div class="footer">
+        UNIFOUND — UNIVERSITY CAMPUS LOST & FOUND MANAGEMENT SYSTEM
+    </div>
 
 </div>
 

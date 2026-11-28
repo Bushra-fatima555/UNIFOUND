@@ -76,12 +76,11 @@ class ClaimForm(forms.ModelForm):
     def __init__(self, *args, user=None, **kwargs):
         super().__init__(*args, **kwargs)
 
-        if user:
-            self.fields['lost_item'].queryset = Item.objects.filter(
-                user=user,
-                item_type='LOST',
-                status='ACTIVE'
-            ).order_by('-created_at')
+        # Show ACTIVE LOST items from ALL student accounts
+        self.fields['lost_item'].queryset = Item.objects.filter(
+            item_type='LOST',
+            status='ACTIVE'
+        ).order_by('-created_at')
 
         self.fields['lost_item'].widget.attrs.update({
             'class': 'form-control'

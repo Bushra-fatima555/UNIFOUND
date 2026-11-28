@@ -5,22 +5,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Report Item | UniFind</title>
 
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>UNIFOUND | Report an Item</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --burgundy: #351C2B;
+            --rose: #B76E79;
+            --beige: #F3E9DC;
+            --mauve: #70404F;
+            --text: #49343D;
+            --muted: #887780;
+            --white: #FFFFFF;
+            --border: #E8D8D0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background:
+                radial-gradient(circle at top left, rgba(183,110,121,0.14), transparent 35%),
+                var(--beige);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+        }
+
         .report-page {
             min-height: 100vh;
-            padding: 55px 20px;
-            background: var(--cream);
-            font-family: 'DM Sans', sans-serif;
+            padding: 35px 20px 55px;
         }
 
         .report-container {
-            max-width: 680px;
+            max-width: 720px;
             margin: auto;
         }
+
+        /* TOPBAR */
 
         .report-topbar {
             display: flex;
@@ -31,125 +59,171 @@
         }
 
         .report-logo {
-            color: var(--dark-green);
-            font-size: 23px;
-            font-weight: 800;
-            text-decoration: none;
-        }
-
-        .report-logo span {
-            color: var(--deep-sage);
-        }
-
-        .back-link {
-            color: var(--deep-sage);
-            font-size: 13px;
+            color: var(--burgundy);
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
             font-weight: 700;
             text-decoration: none;
         }
 
+        .report-logo span {
+            color: var(--rose);
+        }
+
+        .back-link {
+            color: var(--mauve);
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--rose);
+        }
+
+        /* MAIN CARD */
+
         .report-card {
-            background: white;
-            padding: 40px;
+            background: var(--white);
+            padding: 42px;
             border: 1px solid var(--border);
-            border-radius: 18px;
-            box-shadow: var(--shadow);
+            border-radius: 20px;
+            box-shadow: 0 12px 35px rgba(53,28,43,0.08);
         }
 
         .report-heading {
             text-align: center;
-            margin-bottom: 32px;
+            margin-bottom: 35px;
         }
 
         .report-eyebrow {
-            color: var(--deep-sage);
+            color: var(--rose);
             font-size: 11px;
             font-weight: 800;
-            letter-spacing: 2px;
-            text-transform: uppercase;
+            letter-spacing: 3px;
         }
 
         .report-heading h1 {
             font-family: 'Playfair Display', serif;
-            color: var(--dark-green);
-            font-size: 36px;
-            margin: 12px 0;
+            color: var(--burgundy);
+            font-size: 37px;
+            margin: 13px 0;
+        }
+
+        .heading-line {
+            width: 55px;
+            height: 3px;
+            background: var(--rose);
+            border-radius: 10px;
+            margin: 15px auto;
         }
 
         .report-heading p {
             color: var(--muted);
             font-size: 13px;
             line-height: 1.8;
+            max-width: 480px;
+            margin: auto;
         }
 
+        .info-note {
+            background: #F8F0EA;
+            border-left: 4px solid var(--rose);
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin-bottom: 28px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* FORM */
+
         .report-form p {
-            margin-bottom: 20px;
+            margin-bottom: 22px;
         }
 
         .report-form label {
             display: block;
-            color: var(--text);
+            color: var(--burgundy);
             font-size: 13px;
             font-weight: 700;
-            margin-bottom: 8px;
+            margin-bottom: 9px;
         }
 
         .report-form input,
         .report-form select,
         .report-form textarea {
             width: 100%;
-            min-height: 48px;
-            padding: 12px 14px;
+            min-height: 49px;
+            padding: 12px 15px;
             border: 1px solid var(--border);
-            border-radius: 8px;
-            background: #FCFCFA;
+            border-radius: 9px;
+            background: #FFFCF9;
             color: var(--text);
             font-family: 'DM Sans', sans-serif;
             font-size: 13px;
-            box-sizing: border-box;
             outline: none;
             transition: 0.3s;
         }
 
         .report-form textarea {
-            min-height: 110px;
+            min-height: 120px;
             resize: vertical;
         }
 
         .report-form input:focus,
         .report-form select:focus,
         .report-form textarea:focus {
-            border-color: var(--sage);
+            border-color: var(--rose);
             background: white;
-            box-shadow: 0 0 0 3px rgba(168,185,160,0.15);
+            box-shadow: 0 0 0 3px rgba(183,110,121,0.14);
         }
 
         .report-form input[type="file"] {
             padding: 10px;
-            background: var(--sage-light);
+            background: #F8F0EA;
+            cursor: pointer;
+        }
+
+        .report-form input[type="file"]::file-selector-button {
+            border: none;
+            background: var(--burgundy);
+            color: white;
+            padding: 8px 13px;
+            border-radius: 6px;
+            margin-right: 12px;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
         }
 
         .report-form .helptext {
             display: block;
             color: var(--muted);
             font-size: 11px;
-            margin-top: 6px;
+            margin-top: 7px;
+            line-height: 1.6;
         }
 
         .report-form ul.errorlist {
             color: #B54747;
             font-size: 12px;
             padding-left: 18px;
-            margin: 5px 0;
+            margin: 6px 0;
         }
+
+        /* BUTTONS */
 
         .submit-report-btn {
             width: 100%;
-            min-height: 50px;
-            margin-top: 10px;
+            min-height: 52px;
+            margin-top: 8px;
             border: none;
-            border-radius: 8px;
-            background: var(--deep-sage);
+            border-radius: 9px;
+            background: var(--burgundy);
             color: white;
             font-family: 'DM Sans', sans-serif;
             font-size: 14px;
@@ -159,36 +233,50 @@
         }
 
         .submit-report-btn:hover {
-            background: var(--dark-green);
+            background: var(--mauve);
             transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(53,28,43,0.16);
         }
 
         .view-items-link {
             display: block;
             text-align: center;
             margin-top: 25px;
-            color: var(--deep-sage);
+            color: var(--mauve);
             font-size: 13px;
             font-weight: 700;
             text-decoration: none;
+            transition: 0.3s;
         }
 
-        .view-items-link:hover,
-        .back-link:hover {
-            color: var(--dark-green);
+        .view-items-link:hover {
+            color: var(--rose);
         }
+
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 28px;
+        }
+
+        /* MOBILE */
 
         @media (max-width: 600px) {
             .report-page {
-                padding: 30px 15px;
+                padding: 25px 13px 40px;
             }
 
             .report-card {
-                padding: 25px 20px;
+                padding: 27px 19px;
             }
 
             .report-heading h1 {
-                font-size: 29px;
+                font-size: 30px;
+            }
+
+            .report-topbar {
+                align-items: center;
             }
         }
     </style>
@@ -201,27 +289,46 @@
     <div class="report-container">
 
         <div class="report-topbar">
-            <a href="/" class="report-logo">UniFind<span>.</span></a>
+
+            <a href="/" class="report-logo">
+                UNIFOUND<span>.</span>
+            </a>
 
             <a href="{% url 'item_list' %}" class="back-link">
                 ← Back to Items
             </a>
+
         </div>
 
         <div class="report-card">
 
             <div class="report-heading">
-                <span class="report-eyebrow">HELP YOUR CAMPUS COMMUNITY</span>
+
+                <span class="report-eyebrow">
+                    HELP YOUR CAMPUS COMMUNITY
+                </span>
 
                 <h1>Report an Item</h1>
 
+                <div class="heading-line"></div>
+
                 <p>
                     Lost something or found something?
-                    Share its details to help reunite items with their owners.
+                    Share its details to help reunite items
+                    with their rightful owners.
                 </p>
+
             </div>
 
-            <form method="POST" enctype="multipart/form-data" class="report-form">
+            <div class="info-note">
+                ♡ Please provide accurate information about
+                the item so other students can identify it easily.
+            </div>
+
+            <form method="POST"
+                  enctype="multipart/form-data"
+                  class="report-form">
+
                 {% csrf_token %}
 
                 {{ form.as_p }}
@@ -229,12 +336,17 @@
                 <button type="submit" class="submit-report-btn">
                     Submit Report →
                 </button>
+
             </form>
 
             <a href="{% url 'item_list' %}" class="view-items-link">
-                View All Lost & Found Items
+                ← View All Lost & Found Items
             </a>
 
+        </div>
+
+        <div class="footer">
+            UNIFOUND — UNIVERSITY CAMPUS LOST & FOUND MANAGEMENT SYSTEM
         </div>
 
     </div>

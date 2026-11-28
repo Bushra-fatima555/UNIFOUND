@@ -4,9 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Delete Item | Uni-Find</title>
+    <title>Delete Item | UNIFOUND</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --burgundy: #351C2B;
+            --rose: #B76E79;
+            --beige: #F3E9DC;
+            --mauve: #70404F;
+            --text: #49343D;
+            --muted: #887780;
+            --white: #FFFFFF;
+            --border: #E8D8D0;
+            --danger: #A34E49;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -14,62 +30,93 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #f5f5e9;
+            font-family: 'DM Sans', sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(183,110,121,0.15), transparent 35%),
+                var(--beige);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 20px;
-            color: #34483c;
+            color: var(--text);
         }
 
         .delete-container {
-            max-width: 480px;
+            max-width: 490px;
             width: 100%;
-            background: #ffffff;
-            padding: 45px 35px;
-            border-radius: 18px;
+            background: var(--white);
+            padding: 45px 38px;
+            border-radius: 22px;
             text-align: center;
-            box-shadow: 0 8px 30px rgba(52, 72, 60, 0.10);
-            border: 1px solid #e5e9dc;
+            box-shadow: 0 15px 45px rgba(53,28,43,0.10);
+            border: 1px solid var(--border);
+        }
+
+        .logo {
+            color: var(--burgundy);
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .logo span {
+            color: var(--rose);
         }
 
         .delete-icon {
-            width: 75px;
-            height: 75px;
-            background: #f8e9e5;
-            color: #b85c50;
+            width: 78px;
+            height: 78px;
+            background: #F8E9E8;
+            color: var(--danger);
+            border: 1px solid #F0D4D1;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 35px;
-            margin: 0 auto 22px;
+            font-weight: 800;
+            margin: 0 auto 24px;
+        }
+
+        .eyebrow {
+            color: var(--rose);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
         }
 
         h2 {
-            color: #344e41;
-            font-size: 27px;
+            color: var(--burgundy);
+            font-family: 'Playfair Display', serif;
+            font-size: 31px;
             margin-bottom: 18px;
         }
 
         .message {
-            color: #68766b;
-            font-size: 15px;
-            line-height: 1.7;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
             margin-bottom: 12px;
         }
 
         .item-name {
-            color: #526b57;
-            font-weight: bold;
+            color: var(--burgundy);
+            font-weight: 800;
+            overflow-wrap: anywhere;
         }
 
         .warning {
-            color: #b85c50;
-            font-size: 13px;
-            margin: 18px 0 28px;
+            display: inline-block;
+            background: #FDF2F0;
+            color: var(--danger);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 15px 0 28px;
         }
 
         .buttons {
@@ -81,35 +128,47 @@
         }
 
         button {
-            background: #b85c50;
+            background: var(--danger);
             color: white;
-            padding: 13px 24px;
+            padding: 14px 25px;
             border: none;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: bold;
+            border-radius: 9px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
             cursor: pointer;
             transition: 0.3s;
         }
 
         button:hover {
-            background: #98483e;
+            background: #843B38;
             transform: translateY(-2px);
         }
 
         .cancel-btn {
-            background: #e8eddf;
-            color: #49624e;
-            padding: 13px 24px;
-            border-radius: 8px;
+            background: #F3E9DC;
+            color: var(--burgundy);
+            padding: 14px 25px;
+            border-radius: 9px;
             text-decoration: none;
-            font-size: 14px;
-            font-weight: bold;
+            font-size: 13px;
+            font-weight: 700;
             transition: 0.3s;
         }
 
         .cancel-btn:hover {
-            background: #d8e2d1;
+            background: var(--mauve);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            margin-top: 30px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 0.5px;
         }
 
         @media (max-width: 480px) {
@@ -117,12 +176,18 @@
                 padding: 35px 22px;
             }
 
+            h2 {
+                font-size: 27px;
+            }
+
             .buttons {
                 flex-direction: column;
             }
 
-            button, .cancel-btn {
+            button,
+            .cancel-btn {
                 width: 100%;
+                text-align: center;
             }
         }
     </style>
@@ -132,9 +197,13 @@
 
     <div class="delete-container">
 
+        <div class="logo">UNIFOUND<span>.</span></div>
+
         <div class="delete-icon">!</div>
 
-        <h2>Delete Item</h2>
+        <div class="eyebrow">PLEASE CONFIRM</div>
+
+        <h2>Delete Item?</h2>
 
         <p class="message">
             Are you sure you want to delete
@@ -161,6 +230,10 @@
 
             </div>
         </form>
+
+        <div class="footer">
+            UNIFOUND — CAMPUS LOST & FOUND MANAGEMENT SYSTEM
+        </div>
 
     </div>
 

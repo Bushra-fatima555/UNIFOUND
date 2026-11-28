@@ -5,9 +5,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-# --------------------------------------------------
 # SECURITY SETTINGS
-# --------------------------------------------------
 
 SECRET_KEY = os.environ.get(
     "DJANGO_SECRET_KEY",
@@ -22,18 +20,14 @@ ALLOWED_HOSTS = [
 ]
 
 
-# --------------------------------------------------
 # LOGIN SETTINGS
-# --------------------------------------------------
 
 LOGIN_URL = "/login/"
 LOGIN_REDIRECT_URL = "/admin-dashboard/"
 LOGOUT_REDIRECT_URL = "/login/"
 
 
-# --------------------------------------------------
 # APPLICATIONS
-# --------------------------------------------------
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -43,7 +37,6 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
 
-    # Project Apps
     "claims.apps.ClaimsConfig",
     "accounts",
     "adminpanel.apps.AdminpanelConfig",
@@ -51,9 +44,7 @@ INSTALLED_APPS = [
 ]
 
 
-# --------------------------------------------------
 # MIDDLEWARE
-# --------------------------------------------------
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -69,9 +60,7 @@ MIDDLEWARE = [
 ROOT_URLCONF = "config.urls"
 
 
-# --------------------------------------------------
 # TEMPLATES
-# --------------------------------------------------
 
 TEMPLATES = [
     {
@@ -79,6 +68,7 @@ TEMPLATES = [
         "DIRS": [
             BASE_DIR / "pages",
             BASE_DIR / "config" / "templates",
+            BASE_DIR / "accounts" / "templates",
         ],
         "APP_DIRS": True,
         "OPTIONS": {
@@ -96,9 +86,7 @@ TEMPLATES = [
 WSGI_APPLICATION = "config.wsgi.application"
 
 
-# --------------------------------------------------
 # DATABASE
-# --------------------------------------------------
 
 DATABASES = {
     "default": {
@@ -108,9 +96,7 @@ DATABASES = {
 }
 
 
-# --------------------------------------------------
 # PASSWORD VALIDATION
-# --------------------------------------------------
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -128,9 +114,7 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
-# --------------------------------------------------
 # INTERNATIONALIZATION
-# --------------------------------------------------
 
 LANGUAGE_CODE = "en-us"
 
@@ -141,9 +125,7 @@ USE_I18N = True
 USE_TZ = True
 
 
-# --------------------------------------------------
 # STATIC FILES
-# --------------------------------------------------
 
 STATIC_URL = "static/"
 
@@ -152,8 +134,41 @@ STATICFILES_DIRS = [
 ]
 
 
-# --------------------------------------------------
+# EMAIL SETTINGS - GMAIL SMTP
+
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+
+EMAIL_HOST = "smtp.gmail.com"
+
+EMAIL_PORT = 587
+
+EMAIL_USE_TLS = True
+
+EMAIL_HOST_USER = os.environ.get("UNIFOUND_EMAIL")
+
+EMAIL_HOST_PASSWORD = os.environ.get("UNIFOUND_EMAIL_APP_PASSWORD")
+
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+
+
+# SESSION AND COOKIE SETTINGS
+
+SESSION_ENGINE = "django.contrib.sessions.backends.db"
+
+SESSION_COOKIE_SECURE = False
+CSRF_COOKIE_SECURE = False
+
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = "Lax"
+
+
 # DEFAULT PRIMARY KEY
-# --------------------------------------------------
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+# PASSWORD RESET EMAIL BRANDING
+
+PASSWORD_RESET_TIMEOUT = 3600
+
+EMAIL_SUBJECT_PREFIX = "[UNIFOUND] "

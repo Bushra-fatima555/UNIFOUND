@@ -10,108 +10,392 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+
     <style>
-        body {
-            background-color: #F7F3EA;
-            font-family: Arial, sans-serif;
-            color: #405443;
+        :root {
+            --wine: #351C2B;
+            --wine-light: #4A293B;
+            --rose: #B76E79;
+            --beige: #F3E9DC;
+            --mauve: #70404F;
+            --white: #FFFFFF;
+            --muted: #907D83;
+            --border: #EADDD5;
         }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #F8F3EE;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--wine);
+        }
+
+        .dashboard-layout {
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
 
         .sidebar {
             min-height: 100vh;
-            background-color: #E5EBDD;
-            color: #405443;
-            padding: 25px 15px;
+            background: linear-gradient(180deg, #351C2B, #4A293B 65%, #70404F);
+            color: white;
+            padding: 28px 17px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 0 9px;
+            margin-bottom: 25px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--rose);
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .brand-name {
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: .5px;
+        }
+
+        .brand-name span {
+            color: #D99AA2;
+        }
+
+        .sidebar-label {
+            color: #D0AAB2;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding: 0 12px;
+            margin: 15px 0 13px;
+        }
+
+        .sidebar hr {
+            border-color: rgba(255,255,255,.18);
+            margin: 0 8px 17px;
         }
 
         .sidebar a {
-            display: block;
-            color: #526B56;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #E8D9DB;
             text-decoration: none;
-            padding: 12px;
-            margin-bottom: 10px;
+            padding: 13px 12px;
+            margin-bottom: 7px;
             border-radius: 10px;
+            font-size: 12px;
+            font-weight: 500;
+            transition: .25s ease;
         }
 
         .sidebar a:hover,
         .sidebar a.active {
-            background-color: #A3B18A;
+            background: rgba(183,110,121,.27);
             color: white;
         }
 
-        .logout-form {
-            margin-top: 30px;
+        .sidebar a.active {
+            border-left: 3px solid #D99AA2;
+        }
+
+        .nav-icon {
+            width: 22px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 25px;
         }
 
         .logout-btn {
             width: 100%;
             padding: 12px;
-            border: none;
+            border: 1px solid rgba(255,255,255,.23);
             border-radius: 10px;
-            background-color: #9B5148;
+            background: rgba(183,110,121,.18);
             color: white;
-            font-weight: bold;
+            font-weight: 600;
+            font-size: 12px;
             cursor: pointer;
+            transition: .25s ease;
         }
 
         .logout-btn:hover {
-            background-color: #783B34;
+            background: var(--rose);
         }
+
+        /* MAIN CONTENT */
 
         .main-content {
-            padding: 30px;
+            padding: 35px 38px;
         }
 
-        .stat-card {
-            border: 1px solid #E8E1D5;
-            border-radius: 15px;
-            padding: 22px;
-            background-color: #FFFFFF;
-            box-shadow: 0 3px 12px rgba(80, 90, 70, 0.05);
-            height: 100%;
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 32px;
         }
 
-        .stat-card h2 {
-            font-size: 30px;
-            font-weight: bold;
-            color: #405443;
-        }
-
-        .stat-card p {
-            color: #858579;
-            margin-bottom: 8px;
+        .dashboard-label {
+            color: var(--rose);
+            font-size: 10px;
+            letter-spacing: 2px;
+            font-weight: 700;
         }
 
         .dashboard-title {
-            font-weight: bold;
-            color: #405443;
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            font-weight: 700;
+            color: var(--wine);
+            margin: 8px 0 5px;
         }
+
+        .dashboard-subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .admin-tag {
+            background: var(--beige);
+            color: var(--mauve);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 10px 17px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* STATISTICS */
+
+        .section-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            color: var(--wine);
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 21px;
+            height: 100%;
+            box-shadow: 0 5px 18px rgba(53,28,43,.035);
+            transition: .25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(53,28,43,.09);
+        }
+
+        .stat-card::after {
+            content: "";
+            position: absolute;
+            width: 5px;
+            height: 100%;
+            background: var(--rose);
+            top: 0;
+            left: 0;
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 17px;
+        }
+
+        .stat-icon {
+            width: 39px;
+            height: 39px;
+            border-radius: 11px;
+            background: #F7EBE9;
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+        }
+
+        .stat-card p {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+            margin: 0 0 7px;
+        }
+
+        .stat-card h2 {
+            color: var(--wine);
+            font-size: 30px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .stat-card.approved h2 {
+            color: #527C62;
+        }
+
+        .stat-card.rejected h2 {
+            color: #B65A62;
+        }
+
+        .stat-card.pending h2 {
+            color: #B18440;
+        }
+
+        /* RECENT CLAIMS */
 
         .recent-section {
-            background: #FFFFFF;
-            padding: 22px;
-            border-radius: 15px;
-            border: 1px solid #E8E1D5;
-            margin-top: 25px;
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            margin-top: 32px;
+            box-shadow: 0 5px 18px rgba(53,28,43,.035);
         }
 
-        .btn-primary {
-            background-color: #71866A;
-            border-color: #71866A;
+        .recent-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
         }
 
-        .btn-primary:hover {
-            background-color: #526B56;
-            border-color: #526B56;
+        .recent-header h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--wine);
+            font-size: 21px;
+            font-weight: 700;
+            margin: 0;
         }
+
+        .table {
+            font-size: 12px;
+            color: var(--wine);
+            margin-bottom: 15px;
+        }
+
+        .table thead th {
+            background: #F7F0EB;
+            color: var(--mauve);
+            font-size: 10px;
+            letter-spacing: .5px;
+            font-weight: 700;
+            padding: 15px 12px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            padding: 15px 12px;
+            border-color: #F0E7E2;
+            vertical-align: middle;
+        }
+
+        .table tbody tr:hover td {
+            background: #FFFAF7;
+        }
+
+        .status-approved {
+            background: #E6F1E8;
+            color: #477353;
+        }
+
+        .status-rejected {
+            background: #F8E6E7;
+            color: #A64F58;
+        }
+
+        .status-pending {
+            background: #F9F0DD;
+            color: #98732E;
+        }
+
+        .table .badge {
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .view-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: var(--wine);
+            color: white;
+            padding: 11px 18px;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 600;
+            transition: .25s ease;
+        }
+
+        .view-btn:hover {
+            background: var(--rose);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* RESPONSIVE */
 
         @media (max-width: 768px) {
             .sidebar {
                 min-height: auto;
+                padding: 22px;
+            }
+
+            .sidebar-bottom {
+                margin-top: 15px;
             }
 
             .main-content {
-                padding: 20px;
+                padding: 25px 17px;
+            }
+
+            .dashboard-title {
+                font-size: 28px;
+            }
+
+            .top-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .recent-section {
+                padding: 17px;
             }
         }
     </style>
@@ -119,146 +403,194 @@
 
 <body>
 
-<div class="container-fluid">
+<div class="container-fluid dashboard-layout">
     <div class="row">
 
-        <!-- Sidebar -->
-        <div class="col-md-2 sidebar">
+        <!-- SIDEBAR -->
+        <aside class="col-md-2 sidebar">
 
-            <h3>UNIFOUND</h3>
+            <div class="brand">
+                <div class="brand-icon">U</div>
+                <div class="brand-name">
+                    UNIFOUND<span>.</span>
+                </div>
+            </div>
 
             <hr>
 
-            <!-- Dashboard -->
+            <p class="sidebar-label">MAIN MENU</p>
+
             <a href="{% url 'dashboard' %}" class="active">
+                <span class="nav-icon">⌂</span>
                 Dashboard
             </a>
 
-            <!-- Student Management -->
             <a href="{% url 'manage_students' %}">
+                <span class="nav-icon">♙</span>
                 Student Management
             </a>
 
-            <!-- Report Management -->
             <a href="{% url 'manage_reports' %}">
+                <span class="nav-icon">▤</span>
                 Report Management
             </a>
 
-            <!-- Claims Management -->
             <a href="{% url 'manage_claims' %}">
+                <span class="nav-icon">✓</span>
                 Manage Claims
             </a>
 
-            <!-- Feedback Management -->
             <a href="{% url 'manage_feedback' %}">
+                <span class="nav-icon">✉</span>
                 Feedback Management
             </a>
 
-            <!-- Django Admin -->
+            <p class="sidebar-label mt-4">SYSTEM</p>
+
             <a href="/admin/">
+                <span class="nav-icon">⚙</span>
                 Django Admin
             </a>
 
-            <!-- Logout Button -->
-            <form method="POST"
-                  action="{% url 'logout' %}"
-                  class="logout-form">
+            <div class="sidebar-bottom">
 
-                {% csrf_token %}
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
 
-                <button type="submit" class="logout-btn">
-                    Logout
-                </button>
+                    <button type="submit" class="logout-btn">
+                        ↪ &nbsp; Logout
+                    </button>
+                </form>
 
-            </form>
+            </div>
 
-        </div>
+        </aside>
 
-        <!-- Main Content -->
-        <div class="col-md-10 main-content">
 
-            <h2 class="dashboard-title">
-                Admin Dashboard
-            </h2>
+        <!-- MAIN CONTENT -->
+        <main class="col-md-10 main-content">
 
-            <p class="text-muted">
-                Welcome to UNIFOUND Administration Panel
-            </p>
+            <div class="top-header">
 
-            <!-- Statistics Cards -->
-            <div class="row g-4 mt-2">
+                <div>
+                    <span class="dashboard-label">
+                        UNIFOUND MANAGEMENT SYSTEM
+                    </span>
 
-                <div class="col-md-4">
-                    <div class="card stat-card">
+                    <h2 class="dashboard-title">
+                        Admin Dashboard
+                    </h2>
+
+                    <p class="dashboard-subtitle">
+                        Welcome to your administration panel. Here's your campus overview.
+                    </p>
+                </div>
+
+                <div class="admin-tag">
+                    ✦ Administrator Panel
+                </div>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+            <h4 class="section-heading">
+                Campus Overview
+            </h4>
+
+            <div class="row g-4">
+
+                <div class="col-md-4 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon">♙</div>
+                        </div>
                         <p>Total Students</p>
                         <h2>{{ total_students }}</h2>
                     </div>
                 </div>
 
-                <div class="col-md-4">
-                    <div class="card stat-card">
+                <div class="col-md-4 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon">⌕</div>
+                        </div>
                         <p>Total Lost Items</p>
                         <h2>{{ total_lost_items }}</h2>
                     </div>
                 </div>
 
-                <div class="col-md-4">
-                    <div class="card stat-card">
+                <div class="col-md-4 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon">✧</div>
+                        </div>
                         <p>Total Found Items</p>
                         <h2>{{ total_found_items }}</h2>
                     </div>
                 </div>
 
-                <div class="col-md-4">
-                    <div class="card stat-card">
+                <div class="col-md-4 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon">▤</div>
+                        </div>
                         <p>Total Claims</p>
                         <h2>{{ total_claims }}</h2>
                     </div>
                 </div>
 
-                <div class="col-md-4">
-                    <div class="card stat-card">
+                <div class="col-md-4 col-sm-6">
+                    <div class="stat-card pending">
+                        <div class="stat-top">
+                            <div class="stat-icon">◷</div>
+                        </div>
                         <p>Pending Claims</p>
                         <h2>{{ pending_claims }}</h2>
                     </div>
                 </div>
 
-                <div class="col-md-4">
-                    <div class="card stat-card">
+                <div class="col-md-4 col-sm-6">
+                    <div class="stat-card approved">
+                        <div class="stat-top">
+                            <div class="stat-icon">✓</div>
+                        </div>
                         <p>Approved Claims</p>
-                        <h2 class="text-success">
-                            {{ approved_claims }}
-                        </h2>
+                        <h2>{{ approved_claims }}</h2>
                     </div>
                 </div>
 
-                <div class="col-md-4">
-                    <div class="card stat-card">
+                <div class="col-md-4 col-sm-6">
+                    <div class="stat-card rejected">
+                        <div class="stat-top">
+                            <div class="stat-icon">✕</div>
+                        </div>
                         <p>Rejected Claims</p>
-                        <h2 class="text-danger">
-                            {{ rejected_claims }}
-                        </h2>
+                        <h2>{{ rejected_claims }}</h2>
                     </div>
                 </div>
 
             </div>
 
-            <!-- Recent Claims -->
+
+            <!-- RECENT CLAIMS -->
             <div class="recent-section">
 
-                <h4 class="mb-3">Recent Claims</h4>
+                <div class="recent-header">
+                    <h4>Recent Claims</h4>
+                </div>
 
                 <div class="table-responsive">
 
                     <table class="table table-hover align-middle">
 
-                        <thead class="table-light">
+                        <thead>
                             <tr>
-                                <th>Claimant</th>
-                                <th>Item</th>
-                                <th>Claim Message</th>
-                                <th>Status</th>
-                                <th>Date</th>
+                                <th>CLAIMANT</th>
+                                <th>ITEM</th>
+                                <th>CLAIM MESSAGE</th>
+                                <th>STATUS</th>
+                                <th>DATE</th>
                             </tr>
                         </thead>
 
@@ -285,17 +617,17 @@
                                 <td>
 
                                     {% if claim.status == 'APPROVED' %}
-                                        <span class="badge bg-success">
+                                        <span class="badge status-approved">
                                             Approved
                                         </span>
 
                                     {% elif claim.status == 'REJECTED' %}
-                                        <span class="badge bg-danger">
+                                        <span class="badge status-rejected">
                                             Rejected
                                         </span>
 
                                     {% else %}
-                                        <span class="badge bg-warning text-dark">
+                                        <span class="badge status-pending">
                                             Pending
                                         </span>
                                     {% endif %}
@@ -311,7 +643,7 @@
                             {% empty %}
 
                             <tr>
-                                <td colspan="5" class="text-center">
+                                <td colspan="5" class="text-center py-4">
                                     No claims available.
                                 </td>
                             </tr>
@@ -324,14 +656,13 @@
 
                 </div>
 
-                <a href="{% url 'manage_claims' %}"
-                   class="btn btn-primary mt-2">
-                    View All Claims
+                <a href="{% url 'manage_claims' %}" class="view-btn">
+                    View All Claims &nbsp; →
                 </a>
 
             </div>
 
-        </div>
+        </main>
 
     </div>
 </div>

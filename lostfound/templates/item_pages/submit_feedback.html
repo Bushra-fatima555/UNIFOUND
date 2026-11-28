@@ -8,83 +8,215 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
     <style>
+        :root {
+            --burgundy: #351C2B;
+            --rose: #B76E79;
+            --beige: #F3E9DC;
+            --mauve: #70404F;
+            --text: #49343D;
+            --muted: #887780;
+            --white: #FFFFFF;
+            --border: #E8D8D0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background: #F7F3EA;
-            font-family: Arial, sans-serif;
-            color: #405443;
+            margin: 0;
+            background:
+                radial-gradient(circle at top left, rgba(183,110,121,0.15), transparent 35%),
+                var(--beige);
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
             min-height: 100vh;
         }
 
         .navbar {
-            background: #E5EBDD;
-            padding: 18px 35px;
+            background: var(--burgundy);
+            padding: 17px 6%;
+            box-shadow: 0 5px 20px rgba(53,28,43,0.12);
         }
 
         .brand {
-            color: #405443;
-            font-size: 25px;
-            font-weight: bold;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
             text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .brand span {
+            color: var(--rose);
+        }
+
+        .nav-link-custom {
+            color: #F3E9DC;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .nav-link-custom:hover {
+            color: var(--rose);
         }
 
         .main-container {
-            max-width: 650px;
+            max-width: 700px;
             margin: 55px auto;
             padding: 20px;
         }
 
         .feedback-card {
-            background: white;
-            border-radius: 18px;
-            padding: 35px;
-            box-shadow: 0 5px 20px rgba(64, 84, 67, 0.08);
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 42px;
+            box-shadow: 0 12px 35px rgba(53,28,43,0.08);
+        }
+
+        .eyebrow {
+            color: var(--rose);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 3px;
         }
 
         h2 {
-            color: #405443;
-            font-weight: bold;
+            color: var(--burgundy);
+            font-family: 'Playfair Display', serif;
+            font-size: 35px;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        .heading-line {
+            width: 55px;
+            height: 3px;
+            background: var(--rose);
+            border-radius: 10px;
+            margin: 15px auto;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
         }
 
         .form-label {
-            font-weight: 600;
-            color: #526B56;
+            font-weight: 700;
+            color: var(--burgundy);
+            font-size: 13px;
+            margin-bottom: 9px;
         }
 
-        .form-control, .form-select {
-            border: 1px solid #D5DFD0;
-            border-radius: 9px;
-            padding: 12px;
+        .form-control,
+        .form-select {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 13px 15px;
+            color: var(--text);
+            background-color: #FFFCF9;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
         }
 
-        .form-control:focus, .form-select:focus {
-            border-color: #71866A;
-            box-shadow: 0 0 0 0.2rem rgba(113, 134, 106, 0.15);
+        .form-control::placeholder {
+            color: #B2A3A8;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--rose);
+            box-shadow: 0 0 0 0.2rem rgba(183,110,121,0.15);
+            background-color: white;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 135px;
         }
 
         .submit-btn {
-            background: #71866A;
+            background: var(--burgundy);
             color: white;
             border: none;
-            border-radius: 9px;
-            padding: 12px 25px;
-            font-weight: bold;
+            border-radius: 10px;
+            padding: 14px 25px;
+            font-weight: 700;
+            font-size: 14px;
             width: 100%;
+            transition: 0.3s;
         }
 
         .submit-btn:hover {
-            background: #526B56;
+            background: var(--mauve);
             color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(53,28,43,0.18);
         }
 
         .back-link {
-            color: #526B56;
+            color: var(--mauve);
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
+            font-size: 13px;
+            transition: 0.3s;
         }
 
         .back-link:hover {
-            text-decoration: underline;
+            color: var(--rose);
+        }
+
+        .feedback-note {
+            background: #F8F0EA;
+            border-left: 4px solid var(--rose);
+            padding: 14px;
+            border-radius: 8px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .alert {
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 25px;
+            padding-bottom: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .main-container {
+                margin: 25px auto;
+                padding: 13px;
+            }
+
+            .feedback-card {
+                padding: 25px 19px;
+            }
+
+            h2 {
+                font-size: 29px;
+            }
+
+            .navbar {
+                padding: 15px 20px;
+            }
         }
     </style>
 </head>
@@ -92,7 +224,15 @@
 <body>
 
 <nav class="navbar">
-    <a href="{% url 'item_list' %}" class="brand">UNIFOUND</a>
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+        <a href="{% url 'item_list' %}" class="brand">
+            UNIFOUND<span>.</span>
+        </a>
+
+        <a href="{% url 'item_list' %}" class="nav-link-custom">
+            Back to Home →
+        </a>
+    </div>
 </nav>
 
 <div class="main-container">
@@ -100,10 +240,21 @@
     <div class="feedback-card">
 
         <div class="text-center mb-4">
+            <span class="eyebrow">WE VALUE YOUR OPINION</span>
+
             <h2>Share Your Feedback</h2>
-            <p class="text-muted">
-                Your feedback helps us improve UNIFOUND.
+
+            <div class="heading-line"></div>
+
+            <p class="subtitle">
+                Your thoughts and suggestions help us make
+                UNIFOUND better for everyone.
             </p>
+        </div>
+
+        <div class="feedback-note">
+            ♡ Your feedback matters! Share your experience
+            and help us improve our campus Lost & Found system.
         </div>
 
         {% if success %}
@@ -121,8 +272,9 @@
         <form method="POST">
             {% csrf_token %}
 
-            <div class="mb-3">
+            <div class="mb-4">
                 <label class="form-label">Feedback Subject</label>
+
                 <input
                     type="text"
                     name="subject"
@@ -133,7 +285,7 @@
                 >
             </div>
 
-            <div class="mb-3">
+            <div class="mb-4">
                 <label class="form-label">Your Rating</label>
 
                 <select name="rating" class="form-select" required>
@@ -147,6 +299,7 @@
 
             <div class="mb-4">
                 <label class="form-label">Your Message</label>
+
                 <textarea
                     name="message"
                     class="form-control"
@@ -157,7 +310,7 @@
             </div>
 
             <button type="submit" class="submit-btn">
-                Submit Feedback
+                Submit Feedback →
             </button>
 
         </form>
@@ -168,6 +321,10 @@
             </a>
         </div>
 
+    </div>
+
+    <div class="footer">
+        UNIFOUND — UNIVERSITY CAMPUS LOST & FOUND MANAGEMENT SYSTEM
     </div>
 
 </div>

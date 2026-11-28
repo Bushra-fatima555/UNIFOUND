@@ -14,5 +14,47 @@
 
 {% block extrastyle %}
 {{ block.super }}
-<link rel="stylesheet" href="{% static 'admin/css/unifound_admin.css' %}">
+<link rel="stylesheet" href="{% static 'admin/css/unifound_admin.css' %}?v=2">
+{% endblock %}
+
+{% block extrahead %}
+{{ block.super }}
+<style>
+    /* Force Burgundy Elegance theme */
+    body,
+    #container,
+    #content {
+        background-color: #F3E9DC !important;
+    }
+
+    #header {
+        background-color: #351C2B !important;
+    }
+
+    #header a {
+        color: #FFFFFF !important;
+    }
+
+    #site-name a {
+        color: #FFFFFF !important;
+    }
+
+    div.breadcrumbs {
+        background-color: #70404F !important;
+        color: #FFFFFF !important;
+    }
+
+    .module h2,
+    .module caption {
+        background-color: #70404F !important;
+        color: #FFFFFF !important;
+    }
+
+    .button,
+    input[type="submit"],
+    .submit-row input {
+        background-color: #351C2B !important;
+        color: #FFFFFF !important;
+    }
+</style>
 {% endblock %}

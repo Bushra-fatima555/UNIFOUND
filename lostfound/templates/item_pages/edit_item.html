@@ -5,88 +5,125 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Item | UniFind</title>
+    <title>Edit Item | UNIFOUND</title>
 
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
     <style>
+        :root {
+            --burgundy: #351C2B;
+            --rose: #B76E79;
+            --beige: #F3E9DC;
+            --mauve: #70404F;
+            --text: #49343D;
+            --muted: #887780;
+            --white: #FFFFFF;
+            --border: #E8D8D0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            background: var(--beige);
+        }
+
         .edit-page {
             min-height: 100vh;
-            padding: 50px 20px;
-            background: var(--cream);
-            font-family: 'DM Sans', sans-serif;
+            padding: 45px 20px;
+            background:
+                radial-gradient(circle at top left, rgba(183,110,121,0.14), transparent 35%),
+                var(--beige);
         }
 
         .form-container {
-            max-width: 680px;
+            max-width: 700px;
             margin: auto;
-            padding: 38px;
-            background: white;
+            padding: 40px;
+            background: var(--white);
             border: 1px solid var(--border);
-            border-radius: 18px;
-            box-shadow: var(--shadow);
+            border-radius: 22px;
+            box-shadow: 0 15px 45px rgba(53,28,43,0.09);
         }
 
         .page-logo {
             display: block;
             text-align: center;
-            margin-bottom: 25px;
-            color: var(--dark-green);
-            font-size: 23px;
-            font-weight: 800;
+            margin-bottom: 30px;
+            color: var(--burgundy);
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            font-weight: 700;
             text-decoration: none;
         }
 
         .page-logo span {
-            color: var(--deep-sage);
+            color: var(--rose);
         }
 
         .form-heading {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 32px;
         }
 
         .form-heading small {
-            color: var(--deep-sage);
+            color: var(--rose);
             font-size: 11px;
             font-weight: 800;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
         }
 
         h1 {
-            color: var(--dark-green);
+            color: var(--burgundy);
             font-family: 'Playfair Display', serif;
-            font-size: 35px;
-            margin-top: 10px;
+            font-size: 38px;
+            margin: 12px 0;
+        }
+
+        .heading-line {
+            width: 55px;
+            height: 3px;
+            margin: 15px auto;
+            background: var(--rose);
+            border-radius: 10px;
         }
 
         .form-description {
             color: var(--muted);
             font-size: 13px;
-            margin-top: 10px;
+            line-height: 1.7;
+            margin-top: 12px;
         }
 
         .form-group {
-            margin-bottom: 21px;
+            margin-bottom: 23px;
         }
 
         .form-group label {
             display: block;
             margin-bottom: 9px;
-            color: var(--text);
+            color: var(--burgundy);
             font-size: 13px;
             font-weight: 700;
         }
 
-        .form-group input,
+        .form-group input:not([type="checkbox"]),
         .form-group select,
         .form-group textarea {
             width: 100%;
-            padding: 13px 14px;
+            padding: 14px 15px;
             border: 1px solid var(--border);
-            border-radius: 9px;
+            border-radius: 10px;
             box-sizing: border-box;
-            background: #FCFCF9;
+            background: #FCF9F6;
             color: var(--text);
             font-family: 'DM Sans', sans-serif;
             font-size: 13px;
@@ -97,35 +134,53 @@
         .form-group input:focus,
         .form-group select:focus,
         .form-group textarea:focus {
-            border-color: var(--sage);
-            box-shadow: 0 0 0 3px rgba(168, 185, 160, 0.18);
+            border-color: var(--rose);
+            box-shadow: 0 0 0 3px rgba(183,110,121,0.14);
+            background: white;
         }
 
         .form-group textarea {
-            min-height: 110px;
+            min-height: 120px;
             resize: vertical;
         }
 
         .form-group input[type="checkbox"] {
             width: auto;
-            accent-color: var(--deep-sage);
+            accent-color: var(--burgundy);
+            cursor: pointer;
         }
 
         .form-group input[type="file"] {
-            background: var(--sage-light);
+            background: #F8F0EA;
             padding: 12px;
+        }
+
+        .form-group input[type="file"]::file-selector-button {
+            background: var(--burgundy);
+            color: white;
+            border: none;
+            padding: 9px 13px;
+            margin-right: 12px;
+            border-radius: 7px;
+            cursor: pointer;
         }
 
         .field-errors {
             color: #B64E49;
             font-size: 12px;
-            margin-top: 7px;
+            margin-top: 8px;
+        }
+
+        .field-errors ul {
+            margin: 0;
+            padding-left: 18px;
         }
 
         .field-help {
             color: var(--muted);
             font-size: 11px;
-            margin-top: 6px;
+            line-height: 1.6;
+            margin-top: 7px;
         }
 
         .form-actions {
@@ -133,14 +188,14 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 14px;
-            margin-top: 28px;
+            margin-top: 32px;
         }
 
         .update-button {
-            padding: 13px 23px;
+            padding: 14px 25px;
             border: none;
             border-radius: 9px;
-            background: var(--deep-sage);
+            background: var(--burgundy);
             color: white;
             font-family: 'DM Sans', sans-serif;
             font-size: 13px;
@@ -150,31 +205,47 @@
         }
 
         .update-button:hover {
-            background: var(--dark-green);
+            background: var(--rose);
+            transform: translateY(-2px);
         }
 
         .cancel-link {
-            color: var(--deep-sage);
+            padding: 13px 22px;
+            color: var(--mauve);
+            background: #F8F0EA;
+            border: 1px solid var(--border);
+            border-radius: 9px;
             font-size: 13px;
             font-weight: 700;
             text-decoration: none;
+            transition: 0.3s;
         }
 
         .cancel-link:hover {
-            color: var(--dark-green);
+            background: var(--mauve);
+            color: white;
+        }
+
+        .form-footer {
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
         }
 
         @media (max-width: 600px) {
             .edit-page {
-                padding: 30px 15px;
+                padding: 25px 13px;
             }
 
             .form-container {
-                padding: 25px 19px;
+                padding: 27px 19px;
             }
 
             h1 {
-                font-size: 29px;
+                font-size: 31px;
             }
 
             .form-actions {
@@ -182,11 +253,9 @@
                 align-items: stretch;
             }
 
-            .update-button {
-                width: 100%;
-            }
-
+            .update-button,
             .cancel-link {
+                width: 100%;
                 text-align: center;
             }
         }
@@ -199,13 +268,14 @@
 
     <div class="form-container">
 
-        <a href="/" class="page-logo">UniFind<span>.</span></a>
+        <a href="/" class="page-logo">UNIFOUND<span>.</span></a>
 
         <div class="form-heading">
             <small>UPDATE YOUR REPORT</small>
             <h1>Edit Item</h1>
+            <div class="heading-line"></div>
             <p class="form-description">
-                Update your item information below.
+                Update your item information below and keep your campus community informed.
             </p>
         </div>
 
@@ -250,6 +320,10 @@
             </div>
 
         </form>
+
+        <div class="form-footer">
+            UNIFOUND — University Campus Lost & Found Management System
+        </div>
 
     </div>
 

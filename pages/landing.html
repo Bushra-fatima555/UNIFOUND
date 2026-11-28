@@ -5,126 +5,889 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UniFind | Your Campus, Connected</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <title>UNIFOUND | Lost. Found. Reunited.</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --wine: #351C2B;
+            --wine2: #492536;
+            --mauve: #70404F;
+            --rose: #B76E79;
+            --rose-light: #D99CA4;
+            --beige: #F3E9DC;
+            --cream: #FBF6F0;
+            --text: #351C2B;
+            --muted: #806D72;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        a { text-decoration: none; }
+
+        /* NAVIGATION */
+
+        .navbar {
+            height: 84px;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--wine);
+            border-bottom: 1px solid rgba(255,255,255,.10);
+            position: relative;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--beige);
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .brand-mark {
+            width: 40px;
+            height: 40px;
+            background: var(--rose);
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+        }
+
+        .brand span:last-child { color: var(--rose-light); }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: #E6D6D8;
+            font-size: 13px;
+            transition: .25s;
+        }
+
+        .nav-links a:hover { color: var(--rose-light); }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 23px;
+        }
+
+        .login-link {
+            color: var(--beige);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .nav-cta {
+            color: white;
+            background: var(--rose);
+            padding: 13px 20px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .nav-cta:hover {
+            background: #9D5967;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: var(--wine);
+            min-height: 680px;
+            padding: 90px 8% 100px;
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 65px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 650px;
+            height: 650px;
+            border: 1px solid rgba(217,156,164,.12);
+            border-radius: 50%;
+            right: -230px;
+            top: -260px;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--rose-light);
+            letter-spacing: 2.5px;
+            font-size: 10px;
+            font-weight: 800;
+            margin-bottom: 27px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 30px;
+            height: 1px;
+            background: var(--rose);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(48px, 5.5vw, 76px);
+            font-weight: 600;
+            color: var(--beige);
+            line-height: 1.08;
+            letter-spacing: -2px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 em {
+            color: var(--rose-light);
+            font-weight: 500;
+        }
+
+        .hero-description {
+            max-width: 460px;
+            font-size: 14px;
+            line-height: 1.95;
+            color: #D8C4CA;
+            margin-bottom: 34px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 13px;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn {
+            background: var(--rose);
+            color: white;
+            padding: 16px 23px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 22px;
+            transition: .3s;
+        }
+
+        .primary-btn:hover {
+            background: #9D5967;
+            transform: translateY(-3px);
+        }
+
+        .secondary-btn {
+            border: 1px solid rgba(243,233,220,.35);
+            color: var(--beige);
+            padding: 15px 22px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .secondary-btn:hover {
+            background: rgba(255,255,255,.08);
+        }
+
+        .hero-note {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #C7AEB6;
+            margin-top: 38px;
+            font-size: 11px;
+        }
+
+        .hero-note span { color: var(--rose-light); font-size: 17px; }
+
+        /* HERO SHOWCASE */
+
+        .showcase {
+            min-height: 440px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .showcase-ring {
+            width: 390px;
+            height: 390px;
+            position: absolute;
+            border: 1px solid rgba(217,156,164,.35);
+            border-radius: 50%;
+        }
+
+        .showcase-ring::before {
+            content: "";
+            position: absolute;
+            inset: 24px;
+            border: 1px dashed rgba(217,156,164,.24);
+            border-radius: 50%;
+        }
+
+        .showcase-card {
+            width: min(340px, 85%);
+            padding: 20px;
+            background: var(--beige);
+            border-radius: 15px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 30px 70px rgba(0,0,0,.28);
+            transform: rotate(-3deg);
+        }
+
+        .showcase-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 17px;
+        }
+
+        .showcase-top small {
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+            color: var(--muted);
+        }
+
+        .found-pill {
+            background: #E4D0D2;
+            color: var(--mauve);
+            padding: 7px 11px;
+            border-radius: 30px;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .item-art {
+            height: 220px;
+            border-radius: 10px;
+            background: linear-gradient(145deg,#E7C9CA,#C58A96);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .item-art::before {
+            content: "";
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.19);
+            position: absolute;
+            top: -120px;
+            right: -65px;
+        }
+
+        .item-art::after {
+            content: "";
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            background: rgba(112,64,79,.09);
+            position: absolute;
+            bottom: -100px;
+            left: -30px;
+        }
+
+        .backpack {
+            width: 105px;
+            height: 125px;
+            background: var(--mauve);
+            border-radius: 17px 17px 23px 23px;
+            position: relative;
+            box-shadow: 0 18px 28px rgba(53,28,43,.25);
+        }
+
+        .backpack::before {
+            content: "";
+            width: 46px;
+            height: 35px;
+            position: absolute;
+            top: -28px;
+            left: 29px;
+            border: 8px solid var(--mauve);
+            border-bottom: 0;
+            border-radius: 25px 25px 0 0;
+        }
+
+        .backpack::after {
+            content: "U";
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            color: var(--beige);
+            position: absolute;
+            left: 39px;
+            top: 40px;
+        }
+
+        .showcase-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 19px;
+        }
+
+        .showcase-footer strong {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+        }
+
+        .showcase-footer small {
+            display: block;
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .round-arrow {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--wine);
+            color: white;
+            display: grid;
+            place-items: center;
+        }
+
+        .float-card {
+            position: absolute;
+            z-index: 3;
+            background: var(--cream);
+            color: var(--wine);
+            padding: 14px 17px;
+            border-radius: 9px;
+            box-shadow: 0 15px 35px rgba(0,0,0,.2);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .float-card span { color: var(--rose); margin-right: 7px; }
+        .float-one { top: 38px; right: -4px; }
+        .float-two { bottom: 40px; left: -5px; }
+
+        /* EDITORIAL STRIP */
+
+        .editorial-strip {
+            background: #EADBD0;
+            padding: 26px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            text-align: center;
+        }
+
+        .editorial-strip .line {
+            height: 1px;
+            background: #C8A6A4;
+            width: 75px;
+        }
+
+        .editorial-strip p {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            color: var(--wine);
+        }
+
+        .editorial-strip span { color: var(--rose); font-style: italic; }
+
+        /* ABOUT */
+
+        .about {
+            padding: 110px 8%;
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 85px;
+            align-items: center;
+            background: var(--cream);
+        }
+
+        .about-art {
+            min-height: 410px;
+            background: var(--wine);
+            border-radius: 14px;
+            padding: 28px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .about-art::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 1px solid rgba(217,156,164,.35);
+            border-radius: 50%;
+            right: -100px;
+            top: -100px;
+        }
+
+        .about-art-label {
+            position: relative;
+            color: var(--rose-light);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .about-art-quote {
+            position: relative;
+            max-width: 300px;
+            color: var(--beige);
+            font-family: 'Playfair Display', serif;
+            font-size: 37px;
+            line-height: 1.3;
+        }
+
+        .about-art-quote em { color: var(--rose-light); }
+
+        .about-art-bottom {
+            position: relative;
+            color: #CDB6BE;
+            font-size: 11px;
+        }
+
+        .section-label {
+            color: var(--rose);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .about-content h2,
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(34px,4vw,49px);
+            line-height: 1.2;
+            color: var(--wine);
+            margin: 17px 0;
+        }
+
+        .about-content h2 em,
+        .section-heading h2 em { color: var(--rose); }
+
+        .about-content p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 2;
+            margin-bottom: 17px;
+        }
+
+        .about-link {
+            display: inline-flex;
+            margin-top: 10px;
+            color: var(--wine);
+            font-size: 12px;
+            font-weight: 800;
+            border-bottom: 1px solid var(--rose);
+            padding-bottom: 6px;
+        }
+
+        /* HOW IT WORKS */
+
+        .how {
+            padding: 100px 8%;
+            background: var(--beige);
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 20px;
+        }
+
+        .step {
+            background: var(--cream);
+            padding: 30px;
+            border: 1px solid #E5D6D0;
+            border-radius: 12px;
+            transition: .3s;
+        }
+
+        .step:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 35px rgba(53,28,43,.09);
+            border-color: #D5A1A7;
+        }
+
+        .step-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+        }
+
+        .step-icon {
+            width: 49px;
+            height: 49px;
+            display: grid;
+            place-items: center;
+            background: #EAD6D7;
+            color: var(--wine);
+            font-size: 23px;
+            border-radius: 12px;
+        }
+
+        .step-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            color: #D3BDB7;
+        }
+
+        .step h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            color: var(--wine);
+            margin-bottom: 12px;
+        }
+
+        .step p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        /* FEATURE BANNER */
+
+        .feature-banner {
+            padding: 95px 8%;
+            background: var(--wine);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .feature-banner h2 {
+            color: var(--beige);
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(34px,4vw,47px);
+            line-height: 1.25;
+            margin-top: 17px;
+        }
+
+        .feature-banner h2 em { color: var(--rose-light); }
+
+        .feature-banner > div > p {
+            color: #D7C0C7;
+            font-size: 13px;
+            line-height: 1.9;
+            margin-top: 18px;
+        }
+
+        .feature-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .feature-row {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 19px;
+            border: 1px solid rgba(243,233,220,.17);
+            border-radius: 10px;
+            background: rgba(255,255,255,.035);
+        }
+
+        .feature-check {
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+            background: var(--rose);
+            color: white;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+        }
+
+        .feature-row h4 {
+            color: var(--beige);
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .feature-row p {
+            color: #C8B1B8;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        /* CTA */
+
+        .cta {
+            padding: 100px 20px;
+            text-align: center;
+            background: #EADBD0;
+        }
+
+        .cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px,5vw,56px);
+            color: var(--wine);
+            line-height: 1.2;
+            margin: 18px 0;
+        }
+
+        .cta h2 em { color: var(--rose); }
+
+        .cta p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+            max-width: 440px;
+            margin: 0 auto 28px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: #281520;
+            padding: 35px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer p,
+        .footer small {
+            color: #C9B6BC;
+            font-size: 11px;
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 75px 7%;
+            }
+
+            .hero-content .eyebrow,
+            .hero-actions,
+            .hero-note {
+                justify-content: center;
+            }
+
+            .hero-description { margin-left: auto; margin-right: auto; }
+
+            .about {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .feature-banner { grid-template-columns: 1fr; }
+        }
+
+        @media(max-width: 650px) {
+            .navbar {
+                height: auto;
+                padding: 15px 5%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                gap: 24px;
+            }
+
+            .nav-actions { gap: 13px; }
+            .nav-cta { padding: 11px 13px; }
+
+            .hero h1 { font-size: 47px; }
+
+            .showcase { min-height: 370px; }
+            .showcase-ring { width: 300px; height: 300px; }
+
+            .showcase-card { width: 280px; }
+            .item-art { height: 180px; }
+
+            .float-one { right: -4px; }
+            .float-two { left: -4px; }
+
+            .steps { grid-template-columns: 1fr; }
+
+            .about, .how, .feature-banner {
+                padding: 75px 6%;
+            }
+
+            .about-art { min-height: 340px; }
+            .about-art-quote { font-size: 31px; }
+
+            .editorial-strip { padding: 23px 5%; gap: 10px; }
+            .editorial-strip .line { width: 22px; }
+            .editorial-strip p { font-size: 15px; }
+
+            .footer {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
 </head>
 
-<body class="landing-page">
+<body>
 
-    <!-- NAVIGATION -->
-    <nav class="landing-nav">
-        <a href="/" class="logo">
-            <div class="logo-icon">U</div>
-            <span>UniFind<span class="logo-dot">.</span></span>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <a href="/" class="brand">
+            <div class="brand-mark">U</div>
+            <span>UNIFOUND<span>.</span></span>
         </a>
 
-        <div class="landing-nav-links">
+        <div class="nav-links">
             <a href="#home">Home</a>
             <a href="#about">About</a>
+            <a href="#how">How It Works</a>
             <a href="#features">Features</a>
         </div>
 
-        <div class="landing-nav-actions">
-            <a href="{% url 'login' %}" class="nav-login">Log in</a>
-            <a href="{% url 'signup' %}" class="nav-signup">Get Started <span>↗</span></a>
+        <div class="nav-actions">
+            <a href="{% url 'login' %}" class="login-link">Log In</a>
+            <a href="{% url 'signup' %}" class="nav-cta">Join UNIFOUND ↗</a>
         </div>
+
     </nav>
 
 
-    <!-- HERO SECTION -->
+    <!-- HERO -->
     <main>
 
-        <section class="landing-hero" id="home">
+        <section class="hero" id="home">
 
-            <div class="hero-left">
+            <div class="hero-content">
 
-                <div class="hero-tag">
-                    <span class="hero-tag-dot"></span>
-                    YOUR CAMPUS, CONNECTED
+                <div class="eyebrow">
+                    YOUR CAMPUS LOST & FOUND PLATFORM
                 </div>
 
                 <h1>
-                    Find your campus.<br>
-                    Find your <span>people.</span><br>
-                    Find what matters.
+                    Lost something?<br>
+                    <em>Let's bring it</em><br>
+                    back to you.
                 </h1>
 
                 <p class="hero-description">
-                    University life is more than classrooms.
-                    Discover opportunities, connect with your
-                    campus community and make the most of
-                    your university journey — all in one place.
+                    From your classroom to the campus grounds,
+                    lost belongings can happen anywhere.
+                    UNIFOUND makes it easier to report missing
+                    items, discover found belongings and reconnect
+                    with what matters.
                 </p>
 
-                <div class="hero-buttons">
-                    <a href="{% url 'signup' %}" class="hero-primary-btn">
-                        Join UniFind <span>→</span>
+                <div class="hero-actions">
+
+                    <a href="{% url 'signup' %}" class="primary-btn">
+                        Get Started <span>↗</span>
                     </a>
 
-                    <a href="{% url 'login' %}" class="hero-secondary-btn">
-                        I already have an account
+                    <a href="{% url 'login' %}" class="secondary-btn">
+                        Student Login
                     </a>
+
                 </div>
 
-                <div class="hero-trust">
-                    <span class="trust-icon">✳</span>
-                    <p>Made for students, by students.</p>
+                <div class="hero-note">
+                    <span>✦</span>
+                    Built to make campus life a little easier.
                 </div>
 
             </div>
 
 
-            <!-- HERO VISUAL -->
-            <div class="hero-right">
+            <div class="showcase">
 
-                <div class="hero-decoration hero-decoration-one"></div>
-                <div class="hero-decoration hero-decoration-two"></div>
+                <div class="showcase-ring"></div>
 
-                <div class="hero-visual-card">
+                <div class="showcase-card">
 
-                    <div class="visual-card-header">
-                        <div>
-                            <span class="visual-small-label">WELCOME TO</span>
-                            <h3>Your campus hub.</h3>
-                        </div>
-                        <div class="visual-logo">U</div>
+                    <div class="showcase-top">
+                        <small>UNIFOUND ITEM SHOWCASE</small>
+                        <span class="found-pill">FOUND ITEM</span>
                     </div>
 
-                    <div class="visual-campus">
-                        <div class="visual-sun"></div>
-
-                        <div class="visual-building">
-                            <div class="visual-roof"></div>
-
-                            <div class="visual-building-body">
-                                <div class="visual-windows">
-                                    <span></span>
-                                    <span></span>
-                                    <span></span>
-                                </div>
-                                <div class="visual-door"></div>
-                            </div>
-                        </div>
-
-                        <div class="visual-ground"></div>
+                    <div class="item-art">
+                        <div class="backpack"></div>
                     </div>
 
-                    <div class="visual-card-footer">
+                    <div class="showcase-footer">
                         <div>
-                            <strong>Everything starts here.</strong>
-                            <span>Explore your university community</span>
+                            <strong>Lost & Found.</strong>
+                            <small>One step closer to reunion.</small>
                         </div>
-                        <span class="visual-arrow">↗</span>
+                        <span class="round-arrow">↗</span>
                     </div>
 
                 </div>
 
-                <div class="floating-note">
-                    <span class="floating-note-icon">✳</span>
-                    <div>
-                        <strong>Discover more</strong>
-                        <small>Make campus life count</small>
-                    </div>
+                <div class="float-card float-one">
+                    <span>✦</span> Report a missing item
+                </div>
+
+                <div class="float-card float-two">
+                    <span>✓</span> Reconnect with your belongings
                 </div>
 
             </div>
@@ -132,98 +895,213 @@
         </section>
 
 
-        <!-- INTRO STRIP -->
-        <section class="landing-intro" id="about">
-            <span class="intro-line"></span>
-            <p>
-                One university community.
-                <strong>Endless possibilities.</strong>
-            </p>
-            <span class="intro-line"></span>
+        <!-- EDITORIAL STRIP -->
+        <section class="editorial-strip" id="about">
+            <div class="line"></div>
+            <p>Every item has a story. <span>Let's find its way home.</span></p>
+            <div class="line"></div>
+        </section>
+
+
+        <!-- ABOUT -->
+        <section class="about">
+
+            <div class="about-art">
+
+                <span class="about-art-label">A CAMPUS COMMUNITY INITIATIVE</span>
+
+                <div class="about-art-quote">
+                    Sometimes the smallest things are the <em>hardest to lose.</em>
+                </div>
+
+                <span class="about-art-bottom">
+                    UNIFOUND — CAMPUS CARE
+                </span>
+
+            </div>
+
+
+            <div class="about-content">
+
+                <span class="section-label">A LITTLE ABOUT US</span>
+
+                <h2>
+                    Making campus life<br>
+                    <em>more connected.</em>
+                </h2>
+
+                <p>
+                    UNIFOUND is a university lost and found
+                    management platform designed to bring
+                    students together through a simple,
+                    organized and accessible experience.
+                </p>
+
+                <p>
+                    Students can report lost belongings,
+                    browse found items and submit claims.
+                    The platform helps make the process of
+                    recovering belongings more organized.
+                </p>
+
+                <a href="{% url 'signup' %}" class="about-link">
+                    BECOME PART OF THE COMMUNITY ↗
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+        <section class="how" id="how">
+
+            <div class="section-heading">
+
+                <span class="section-label">SIMPLE BY DESIGN</span>
+
+                <h2>
+                    Three steps.<br>
+                    <em>One happy reunion.</em>
+                </h2>
+
+                <p>
+                    Getting started with UNIFOUND is simple.
+                    Here's how the process works.
+                </p>
+
+            </div>
+
+
+            <div class="steps">
+
+                <article class="step">
+
+                    <div class="step-top">
+                        <div class="step-icon">＋</div>
+                        <span class="step-number">01</span>
+                    </div>
+
+                    <h3>Report an Item</h3>
+
+                    <p>
+                        Share details about a lost or found
+                        belonging so other students can
+                        discover the report.
+                    </p>
+
+                </article>
+
+
+                <article class="step">
+
+                    <div class="step-top">
+                        <div class="step-icon">⌕</div>
+                        <span class="step-number">02</span>
+                    </div>
+
+                    <h3>Explore & Connect</h3>
+
+                    <p>
+                        Browse available reports and
+                        identify belongings that may
+                        match what you're looking for.
+                    </p>
+
+                </article>
+
+
+                <article class="step">
+
+                    <div class="step-top">
+                        <div class="step-icon">♡</div>
+                        <span class="step-number">03</span>
+                    </div>
+
+                    <h3>Submit a Claim</h3>
+
+                    <p>
+                        Submit a claim for the relevant
+                        item and follow the confirmation
+                        process.
+                    </p>
+
+                </article>
+
+            </div>
+
         </section>
 
 
         <!-- FEATURES -->
-        <section class="landing-features" id="features">
+        <section class="feature-banner" id="features">
 
-            <div class="features-heading">
-                <span class="section-eyebrow">WHAT IS UNIFIND?</span>
+            <div>
+
+                <span class="section-label">DESIGNED FOR STUDENTS</span>
 
                 <h2>
-                    University life,<br>
-                    <span>made a little easier.</span>
+                    More than a noticeboard.<br>
+                    <em>A better way to reconnect.</em>
                 </h2>
 
                 <p>
-                    A shared space designed to bring your
-                    university experience closer together.
+                    Keep lost and found information organized
+                    in one convenient campus platform.
                 </p>
+
             </div>
 
 
-            <div class="feature-grid">
+            <div class="feature-list">
 
-                <article class="feature-card">
-                    <div class="feature-icon">⌘</div>
-                    <span class="feature-number">01</span>
-                    <h3>Connect with your campus</h3>
-                    <p>
-                        Be part of a student community where
-                        you can feel connected to university life.
-                    </p>
-                    <span class="feature-bottom">STUDENT COMMUNITY ↗</span>
-                </article>
+                <div class="feature-row">
+                    <div class="feature-check">✓</div>
+                    <div>
+                        <h4>Organized Item Reports</h4>
+                        <p>Share lost and found item details in one place.</p>
+                    </div>
+                </div>
 
+                <div class="feature-row">
+                    <div class="feature-check">✓</div>
+                    <div>
+                        <h4>Claim Management</h4>
+                        <p>Submit claims and follow their approval status.</p>
+                    </div>
+                </div>
 
-                <article class="feature-card feature-card-highlight">
-                    <div class="feature-icon">✳</div>
-                    <span class="feature-number">02</span>
-                    <h3>Discover opportunities</h3>
-                    <p>
-                        Explore opportunities that help you
-                        learn, participate and grow beyond
-                        your classroom.
-                    </p>
-                    <span class="feature-bottom">EXPLORE & GROW ↗</span>
-                </article>
-
-
-                <article class="feature-card">
-                    <div class="feature-icon">◎</div>
-                    <span class="feature-number">03</span>
-                    <h3>Stay connected</h3>
-                    <p>
-                        Keep your university community closer
-                        and stay connected throughout
-                        your student journey.
-                    </p>
-                    <span class="feature-bottom">STAY UPDATED ↗</span>
-                </article>
+                <div class="feature-row">
+                    <div class="feature-check">✓</div>
+                    <div>
+                        <h4>Student Community</h4>
+                        <p>Help fellow students reconnect with their belongings.</p>
+                    </div>
+                </div>
 
             </div>
 
         </section>
 
 
-        <!-- CALL TO ACTION -->
-        <section class="landing-cta">
+        <!-- CTA -->
+        <section class="cta">
 
-            <div class="cta-decoration"></div>
-
-            <span class="section-eyebrow">YOUR JOURNEY STARTS HERE</span>
+            <span class="section-label">YOUR CAMPUS. YOUR COMMUNITY.</span>
 
             <h2>
-                Make your university<br>
-                experience <span>count.</span>
+                Lost today.<br>
+                <em>Found tomorrow.</em>
             </h2>
 
             <p>
-                Join your campus community and discover
-                everything UniFind has to offer.
+                Join UNIFOUND and make it easier
+                for your campus community to
+                reconnect with what matters.
             </p>
 
-            <a href="{% url 'signup' %}" class="cta-button">
-                Create your account <span>→</span>
+            <a href="{% url 'signup' %}" class="primary-btn">
+                Create Your Account <span>↗</span>
             </a>
 
         </section>
@@ -232,16 +1110,16 @@
 
 
     <!-- FOOTER -->
-    <footer class="landing-footer">
+    <footer class="footer">
 
-        <a href="/" class="logo">
-            <div class="logo-icon">U</div>
-            <span>UniFind<span class="logo-dot">.</span></span>
+        <a href="/" class="brand">
+            <div class="brand-mark">U</div>
+            <span>UNIFOUND<span>.</span></span>
         </a>
 
-        <p>Made for students, by students.</p>
+        <p>Lost. Found. Reunited.</p>
 
-        <span>© 2026 UniFind. All rights reserved.</span>
+        <small>© 2026 UNIFOUND. All rights reserved.</small>
 
     </footer>
 

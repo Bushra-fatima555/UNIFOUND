@@ -10,69 +10,253 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+
     <style>
+        :root {
+            --burgundy: #351C2B;
+            --rose-gold: #B76E79;
+            --warm-beige: #F3E9DC;
+            --deep-mauve: #70404F;
+            --white: #FFFFFF;
+            --text-dark: #382B31;
+            --muted: #8A7880;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background-color: #F7F3EA;
-            font-family: Arial, sans-serif;
-            color: #405443;
+            margin: 0;
+            background: var(--warm-beige);
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text-dark);
         }
 
         .sidebar {
             min-height: 100vh;
-            background-color: #E5EBDD;
-            padding: 25px 15px;
+            background: var(--burgundy);
+            padding: 30px 18px;
+            color: var(--white);
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .brand-subtitle {
+            color: #D7B8BD;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .sidebar hr {
+            border-color: rgba(255,255,255,0.2);
+            margin: 25px 0;
+        }
+
+        .sidebar-label {
+            color: #CDA8B0;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin: 20px 12px 12px;
         }
 
         .sidebar a {
             display: block;
-            color: #526B56;
+            color: #F3E9DC;
             text-decoration: none;
-            padding: 12px;
-            margin-bottom: 10px;
-            border-radius: 10px;
+            padding: 13px 14px;
+            margin-bottom: 8px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.2s ease;
         }
 
-        .sidebar a:hover {
-            background-color: #A3B18A;
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: var(--deep-mauve);
+            color: var(--white);
+            border-left: 3px solid var(--rose-gold);
+        }
+
+        .logout-btn {
+            background: var(--rose-gold);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 12px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #9D5864;
             color: white;
         }
 
         .main-content {
-            padding: 30px;
+            padding: 40px;
+        }
+
+        .top-label {
+            color: var(--rose-gold);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--burgundy);
+            font-size: 34px;
+            font-weight: 700;
+        }
+
+        .page-description {
+            color: var(--muted);
+            font-size: 14px;
         }
 
         .details-card {
-            background: white;
-            border: 1px solid #E8E1D5;
+            background: var(--white);
+            border: 1px solid #E9D8D8;
+            border-radius: 17px;
+            padding: 32px;
+            box-shadow: 0 8px 25px rgba(53, 28, 43, 0.06);
+            max-width: 900px;
+        }
+
+        .student-heading {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #F0E5E3;
+            margin-bottom: 10px;
+        }
+
+        .student-avatar {
+            width: 58px;
+            height: 58px;
             border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 3px 12px rgba(80, 90, 70, 0.05);
+            background: var(--burgundy);
+            color: var(--warm-beige);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .student-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            color: var(--burgundy);
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .student-subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 5px;
         }
 
         .detail-row {
-            padding: 15px 0;
-            border-bottom: 1px solid #E8E1D5;
+            padding: 17px 5px;
+            border-bottom: 1px solid #F0E8E5;
+            align-items: center;
         }
 
         .detail-label {
-            color: #858579;
-            font-weight: bold;
-        }
-
-        .detail-value {
-            color: #405443;
+            color: var(--muted);
+            font-size: 13px;
             font-weight: 600;
         }
 
+        .detail-value {
+            color: var(--burgundy);
+            font-size: 14px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .status-active {
+            background: #E5F1E8;
+            color: #28633C;
+            padding: 7px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status-inactive {
+            background: #F8E3E5;
+            color: #A33343;
+            padding: 7px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
         .btn-theme {
-            background-color: #71866A;
-            color: white;
+            background: var(--burgundy);
+            color: var(--white);
             border: none;
+            border-radius: 9px;
+            padding: 12px 21px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.2s;
         }
 
         .btn-theme:hover {
-            background-color: #526B56;
-            color: white;
+            background: var(--rose-gold);
+            color: var(--white);
+        }
+
+        .back-icon {
+            margin-right: 7px;
+        }
+
+        @media (max-width: 767px) {
+            .sidebar {
+                min-height: auto;
+                padding: 22px;
+            }
+
+            .main-content {
+                padding: 22px 16px;
+            }
+
+            .details-card {
+                padding: 20px;
+            }
+
+            .page-title {
+                font-size: 28px;
+            }
+
+            .detail-label {
+                margin-bottom: 7px;
+            }
         }
     </style>
 </head>
@@ -85,33 +269,46 @@
         <!-- Sidebar -->
         <div class="col-md-2 sidebar">
 
-            <h3>UNIFOUND</h3>
+            <div class="brand">UNIFOUND</div>
+            <div class="brand-subtitle">Campus Care System</div>
+
             <hr>
+
+            <div class="sidebar-label">Main Menu</div>
 
             <a href="{% url 'dashboard' %}">
                 Dashboard
             </a>
 
-            <a href="{% url 'manage_students' %}">
+            <a href="{% url 'manage_students' %}" class="active">
                 Student Management
+            </a>
+
+            <a href="{% url 'manage_reports' %}">
+                Report Management
             </a>
 
             <a href="{% url 'manage_claims' %}">
                 Manage Claims
             </a>
 
+            <a href="{% url 'manage_feedback' %}">
+                Feedback Management
+            </a>
+
+            <div class="sidebar-label">Administration</div>
+
             <a href="/admin/">
-                Django Admin
+                Django Administration
             </a>
 
             <form method="POST"
                   action="{% url 'logout' %}"
-                  style="margin-top:30px;">
+                  style="margin-top: 35px;">
 
                 {% csrf_token %}
 
-                <button type="submit"
-                        class="btn btn-danger w-100">
+                <button type="submit" class="logout-btn w-100">
                     Logout
                 </button>
 
@@ -119,20 +316,36 @@
 
         </div>
 
-        <!-- Student Details -->
+        <!-- Main Content -->
         <div class="col-md-10 main-content">
 
-            <h2 class="fw-bold">Student Details</h2>
+            <div class="top-label">Campus Care / Students</div>
 
-            <p class="text-muted">
+            <h2 class="page-title">Student Details</h2>
+
+            <p class="page-description">
                 Complete information about the selected student.
             </p>
 
             <div class="details-card mt-4">
 
-                <h4 class="mb-3">
-                    {{ student.full_name }}
-                </h4>
+                <div class="student-heading">
+
+                    <div class="student-avatar">
+                        {{ student.full_name|first|upper }}
+                    </div>
+
+                    <div>
+                        <h4 class="student-name">
+                            {{ student.full_name }}
+                        </h4>
+
+                        <div class="student-subtitle">
+                            Student Profile Information
+                        </div>
+                    </div>
+
+                </div>
 
                 <div class="detail-row row">
                     <div class="col-md-4 detail-label">
@@ -195,11 +408,11 @@
                     <div class="col-md-8">
 
                         {% if student.user.is_active %}
-                            <span class="badge bg-success">
+                            <span class="status-active">
                                 Active
                             </span>
                         {% else %}
-                            <span class="badge bg-danger">
+                            <span class="status-inactive">
                                 Inactive
                             </span>
                         {% endif %}
@@ -207,10 +420,11 @@
                     </div>
                 </div>
 
-                <div class="mt-4">
+                <div class="mt-4 pt-2">
 
                     <a href="{% url 'manage_students' %}"
-                       class="btn btn-theme">
+                       class="btn-theme">
+                        <span class="back-icon">←</span>
                         Back to Students
                     </a>
 

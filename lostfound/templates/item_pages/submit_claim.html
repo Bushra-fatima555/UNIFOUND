@@ -4,9 +4,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Submit Claim | UniFind</title>
+    <title>Submit Claim | UNIFOUND</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --burgundy: #351C2B;
+            --rose: #B76E79;
+            --beige: #F3E9DC;
+            --mauve: #70404F;
+            --text: #49343D;
+            --muted: #887780;
+            --white: #FFFFFF;
+            --border: #E8D8D0;
+        }
+
         * {
             box-sizing: border-box;
         }
@@ -14,84 +29,219 @@
         body {
             margin: 0;
             padding: 40px 20px;
-            font-family: Arial, sans-serif;
-            background: #f5f3e9;
-            color: #304b3e;
+            font-family: 'DM Sans', sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(183,110,121,0.14), transparent 35%),
+                var(--beige);
+            color: var(--text);
+            min-height: 100vh;
         }
 
         .claim-container {
-            max-width: 650px;
-            margin: 40px auto;
-            padding: 35px;
-            background: #ffffff;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            max-width: 680px;
+            margin: 35px auto;
+            padding: 40px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            box-shadow: 0 15px 45px rgba(53,28,43,0.09);
+        }
+
+        .logo {
+            display: block;
+            text-align: center;
+            color: var(--burgundy);
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            text-decoration: none;
+            margin-bottom: 32px;
+        }
+
+        .logo span {
+            color: var(--rose);
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: var(--rose);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 3px;
         }
 
         h2 {
-            color: #315c45;
-            margin-top: 0;
+            color: var(--burgundy);
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin: 12px 0;
+        }
+
+        .heading-line {
+            width: 55px;
+            height: 3px;
+            margin: 15px auto;
+            background: var(--rose);
+            border-radius: 10px;
+        }
+
+        .description {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .item-box {
+            margin: 25px 0;
+            padding: 19px;
+            background: #F8F0EA;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--rose);
+            border-radius: 11px;
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.8;
         }
 
         .item-name {
-            color: #668b70;
-            font-weight: bold;
+            display: block;
+            margin-top: 5px;
+            color: var(--burgundy);
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .form-group {
+            margin-top: 25px;
         }
 
         label {
             display: block;
-            margin: 25px 0 10px;
-            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--burgundy);
+            font-size: 13px;
+            font-weight: 700;
         }
 
         textarea,
         select {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #b8cbb8;
-            border-radius: 8px;
-            font-size: 15px;
-            font-family: Arial, sans-serif;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 13px;
+            font-family: 'DM Sans', sans-serif;
+            background: #FCF9F6;
+            color: var(--text);
+            outline: none;
+            transition: 0.3s;
         }
 
         textarea {
-            min-height: 130px;
+            min-height: 145px;
             resize: vertical;
         }
 
-        select {
-            background: #ffffff;
-            color: #304b3e;
-        }
-
-        button, .cancel-btn {
-            display: inline-block;
-            margin-top: 22px;
-            padding: 12px 22px;
-            border: none;
-            border-radius: 8px;
-            text-decoration: none;
-            font-size: 15px;
-            cursor: pointer;
-        }
-
-        button {
-            background: #527b5d;
-            color: white;
-        }
-
-        .cancel-btn {
-            background: #e8eee5;
-            color: #315c45;
-            margin-left: 8px;
-        }
-
-        button:hover {
-            background: #3e6348;
+        select:focus,
+        textarea:focus {
+            border-color: var(--rose);
+            box-shadow: 0 0 0 3px rgba(183,110,121,0.14);
+            background: white;
         }
 
         .errorlist {
-            color: #b3261e;
+            color: #B3261E;
+            font-size: 12px;
+            margin-top: 8px;
+            padding-left: 18px;
+        }
+
+        .form-note {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
+            margin-top: 9px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        button,
+        .cancel-btn {
+            display: inline-block;
+            padding: 14px 23px;
+            border: none;
+            border-radius: 9px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        button {
+            background: var(--burgundy);
+            color: white;
+        }
+
+        button:hover {
+            background: var(--rose);
+            transform: translateY(-2px);
+        }
+
+        .cancel-btn {
+            background: #F3E9DC;
+            color: var(--burgundy);
+        }
+
+        .cancel-btn:hover {
+            background: var(--mauve);
+            color: white;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 13px;
+            }
+
+            .claim-container {
+                margin: 15px auto;
+                padding: 28px 20px;
+            }
+
+            h2 {
+                font-size: 30px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            button,
+            .cancel-btn {
+                width: 100%;
+            }
         }
     </style>
 </head>
@@ -100,38 +250,70 @@
 
 <div class="claim-container">
 
-    <h2>Submit Claim Request</h2>
+    <a href="/" class="logo">UNIFOUND<span>.</span></a>
 
-    <p>
+    <div class="heading">
+        <span class="eyebrow">CAMPUS LOST & FOUND</span>
+        <h2>Submit Claim</h2>
+        <div class="heading-line"></div>
+        <p class="description">
+            Provide the required information to verify your ownership
+            and request the return of your lost item.
+        </p>
+    </div>
+
+    <div class="item-box">
         You are submitting a claim for:
         <span class="item-name">{{ item.item_name }}</span>
-    </p>
+    </div>
 
     <form method="POST">
         {% csrf_token %}
 
-        <label for="{{ form.lost_item.id_for_label }}">
-            Select Your Lost Item
-        </label>
+        <div class="form-group">
+            <label for="{{ form.lost_item.id_for_label }}">
+                Select Your Lost Item
+            </label>
 
-        {{ form.lost_item }}
+            {{ form.lost_item }}
 
-        {{ form.lost_item.errors }}
+            {{ form.lost_item.errors }}
 
-        <label for="{{ form.claim_message.id_for_label }}">
-            Why does this item belong to you?
-        </label>
+            <p class="form-note">
+                Select the lost item that matches the found item.
+            </p>
+        </div>
 
-        {{ form.claim_message }}
+        <div class="form-group">
+            <label for="{{ form.claim_message.id_for_label }}">
+                Why does this item belong to you?
+            </label>
 
-        {{ form.claim_message.errors }}
+            {{ form.claim_message }}
 
-        <button type="submit">Submit Claim</button>
+            {{ form.claim_message.errors }}
 
-        <a href="{% url 'item_detail' item.id %}" class="cancel-btn">
-            Cancel
-        </a>
+            <p class="form-note">
+                Provide details that can help verify your ownership.
+            </p>
+        </div>
+
+        <div class="buttons">
+
+            <button type="submit">
+                Submit Claim Request
+            </button>
+
+            <a href="{% url 'item_detail' item.id %}" class="cancel-btn">
+                Cancel
+            </a>
+
+        </div>
     </form>
+
+    <div class="footer">
+        UNIFOUND — UNIVERSITY CAMPUS LOST & FOUND MANAGEMENT SYSTEM
+    </div>
 
 </div>
 

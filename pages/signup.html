@@ -7,6 +7,486 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Join UniFind | Student Registration</title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --wine: #351C2B;
+            --wine-light: #4A293B;
+            --rose: #B76E79;
+            --beige: #F3E9DC;
+            --mauve: #70404F;
+            --white: #FFFFFF;
+            --muted: #8B777C;
+            --border: #E9DAD2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--beige);
+            color: var(--wine);
+        }
+
+        .page-wrapper {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+        }
+
+        /* LEFT BRANDING */
+
+        .welcome-section {
+            background:
+                radial-gradient(circle at 15% 15%, rgba(183,110,121,.22), transparent 35%),
+                linear-gradient(145deg, #351C2B, #492B3B 65%, #70404F);
+            color: var(--beige);
+            padding: 42px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-section::before,
+        .welcome-section::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(243,233,220,.10);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .welcome-section::before {
+            width: 390px;
+            height: 390px;
+            top: 18%;
+            left: -180px;
+        }
+
+        .welcome-section::after {
+            width: 300px;
+            height: 300px;
+            bottom: -100px;
+            right: -130px;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--beige);
+            text-decoration: none;
+            font-size: 25px;
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+            width: fit-content;
+        }
+
+        .logo-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            background: var(--rose);
+            color: white;
+            display: grid;
+            place-items: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+        }
+
+        .logo-dot {
+            color: var(--rose);
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 2;
+            max-width: 490px;
+            margin: 50px auto;
+        }
+
+        .eyebrow {
+            color: #D9A2A8;
+            font-size: 11px;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .welcome-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 4.2vw, 57px);
+            line-height: 1.2;
+            margin: 23px 0;
+            font-weight: 600;
+        }
+
+        .welcome-content h1 span {
+            color: #D99AA2;
+            font-style: italic;
+        }
+
+        .welcome-content p {
+            color: #E3D4D5;
+            line-height: 1.9;
+            font-size: 14px;
+            max-width: 390px;
+        }
+
+        /* CAMPUS ILLUSTRATION */
+
+        .campus-illustration {
+            height: 220px;
+            margin-top: 42px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .campus-card {
+            width: 235px;
+            height: 165px;
+            border: 1px solid rgba(243,233,220,.35);
+            border-radius: 18px;
+            background: rgba(243,233,220,.10);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: end;
+            justify-content: center;
+            padding-bottom: 28px;
+            box-shadow: 0 20px 50px rgba(0,0,0,.16);
+            z-index: 2;
+        }
+
+        .campus-building {
+            width: 145px;
+            position: relative;
+        }
+
+        .building-roof {
+            width: 0;
+            height: 0;
+            margin: auto;
+            border-left: 76px solid transparent;
+            border-right: 76px solid transparent;
+            border-bottom: 38px solid #D99AA2;
+        }
+
+        .building-body {
+            height: 76px;
+            background: #F3E9DC;
+            border-radius: 3px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: end;
+        }
+
+        .building-columns {
+            display: flex;
+            gap: 19px;
+            position: absolute;
+            top: 12px;
+        }
+
+        .building-columns span {
+            width: 11px;
+            height: 40px;
+            background: #B76E79;
+            border-radius: 3px 3px 0 0;
+        }
+
+        .building-door {
+            width: 24px;
+            height: 36px;
+            background: #70404F;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .illustration-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(183,110,121,.18);
+        }
+
+        .circle-one {
+            width: 190px;
+            height: 190px;
+            left: 10%;
+            top: 0;
+        }
+
+        .circle-two {
+            width: 115px;
+            height: 115px;
+            right: 8%;
+            bottom: 0;
+            background: rgba(243,233,220,.09);
+        }
+
+        .welcome-footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            color: #D4BEC4;
+            font-size: 11px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* SIGNUP SECTION */
+
+        .signup-section {
+            background: var(--beige);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 45px 35px;
+        }
+
+        .signup-container {
+            width: 100%;
+            max-width: 530px;
+            background: var(--white);
+            padding: 43px 48px;
+            border-radius: 23px;
+            border: 1px solid rgba(112,64,79,.10);
+            box-shadow: 0 20px 65px rgba(53,28,43,.09);
+        }
+
+        .form-heading {
+            margin-bottom: 27px;
+        }
+
+        .form-label {
+            color: var(--rose);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+        }
+
+        .form-heading h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--wine);
+            font-size: 35px;
+            margin: 12px 0 8px;
+        }
+
+        .form-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* FORM FIELDS */
+
+        .signup-form {
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--wine);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            height: 48px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 0 14px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            color: var(--wine);
+            background: #FFFCFA;
+            outline: none;
+            transition: .25s ease;
+        }
+
+        .form-group input::placeholder {
+            color: #B4A3A4;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--rose);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(183,110,121,.12);
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        /* BUTTON */
+
+        .signup-button {
+            height: 52px;
+            margin-top: 7px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(120deg, #351C2B, #70404F);
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: .3s ease;
+            box-shadow: 0 8px 18px rgba(53,28,43,.16);
+        }
+
+        .signup-button span {
+            color: #E7A9AE;
+            font-size: 19px;
+            transition: .3s ease;
+        }
+
+        .signup-button:hover {
+            background: linear-gradient(120deg, #70404F, #351C2B);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 22px rgba(53,28,43,.22);
+        }
+
+        .signup-button:hover span {
+            transform: translateX(4px);
+        }
+
+        /* MESSAGES */
+
+        .form-message {
+            background: #F8ECEC;
+            color: #8C3F4B;
+            border-left: 4px solid var(--rose);
+            padding: 12px 14px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+            font-size: 12px;
+        }
+
+        /* LOGIN & FOOTER */
+
+        .login-text {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .login-text a {
+            color: var(--rose);
+            text-decoration: none;
+            font-weight: 700;
+            margin-left: 4px;
+        }
+
+        .login-text a:hover {
+            color: var(--wine);
+            text-decoration: underline;
+        }
+
+        .privacy-note {
+            text-align: center;
+            color: #A18F91;
+            font-size: 10px;
+            line-height: 1.7;
+            margin-top: 20px;
+            padding-top: 17px;
+            border-top: 1px solid #F1E7E2;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 950px) {
+            .page-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-section {
+                min-height: 400px;
+                padding: 30px 35px;
+            }
+
+            .welcome-content {
+                margin: 55px 0 35px;
+            }
+
+            .campus-illustration {
+                display: none;
+            }
+
+            .signup-section {
+                padding: 40px 20px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .welcome-section {
+                min-height: 340px;
+                padding: 25px 22px;
+            }
+
+            .welcome-content h1 {
+                font-size: 37px;
+            }
+
+            .welcome-content p {
+                font-size: 13px;
+            }
+
+            .welcome-footer {
+                font-size: 9px;
+            }
+
+            .signup-section {
+                padding: 25px 13px;
+            }
+
+            .signup-container {
+                padding: 30px 21px;
+                border-radius: 16px;
+            }
+
+            .form-heading h2 {
+                font-size: 29px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -16,7 +496,7 @@
     <!-- LEFT BRANDING SECTION -->
     <section class="welcome-section">
 
-        <a href="/" class="logo">
+        <a href="{% url 'landing' %}" class="logo">
             <span class="logo-icon">U</span>
             <span>UniFind<span class="logo-dot">.</span></span>
         </a>
@@ -174,29 +654,12 @@
                                 Select department
                             </option>
 
-                            <option value="Computer Science">
-                                Computer Science
-                            </option>
-
-                            <option value="Software Engineering">
-                                Software Engineering
-                            </option>
-
-                            <option value="Information Technology">
-                                Information Technology
-                            </option>
-
-                            <option value="Electrical Engineering">
-                                Electrical Engineering
-                            </option>
-
-                            <option value="Business Administration">
-                                Business Administration
-                            </option>
-
-                            <option value="Other">
-                                Other
-                            </option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Software Engineering">Software Engineering</option>
+                            <option value="Information Technology">Information Technology</option>
+                            <option value="Electrical Engineering">Electrical Engineering</option>
+                            <option value="Business Administration">Business Administration</option>
+                            <option value="Other">Other</option>
 
                         </select>
 
@@ -263,29 +726,22 @@
 
 
                 <button type="submit" class="signup-button">
-
                     Create Student Account
                     <span>→</span>
-
                 </button>
 
             </form>
 
 
             <p class="login-text">
-
                 Already have an account?
-
                 <a href="{% url 'login' %}">Log in</a>
-
             </p>
 
 
             <p class="privacy-note">
-
                 By creating an account, you agree to use UniFind
                 responsibly as a member of your university community.
-
             </p>
 
         </div>

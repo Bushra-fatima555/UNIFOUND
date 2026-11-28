@@ -5,20 +5,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Item Details | UniFind</title>
+    <title>Item Details | UNIFOUND</title>
 
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
     <style>
+        :root {
+            --burgundy: #351C2B;
+            --rose: #B76E79;
+            --beige: #F3E9DC;
+            --mauve: #70404F;
+            --text: #49343D;
+            --muted: #887780;
+            --white: #FFFFFF;
+            --border: #E8D8D0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--beige);
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+        }
+
         .detail-page {
             min-height: 100vh;
-            padding: 50px 20px;
-            background: var(--cream);
-            font-family: 'DM Sans', sans-serif;
+            padding: 45px 20px;
+            background:
+                radial-gradient(circle at top left, rgba(183,110,121,0.13), transparent 35%),
+                var(--beige);
         }
 
         .detail-container {
-            max-width: 750px;
+            max-width: 850px;
             margin: auto;
         }
 
@@ -26,113 +53,140 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 30px;
+            margin-bottom: 28px;
             gap: 15px;
         }
 
         .detail-logo {
-            color: var(--dark-green);
-            font-size: 23px;
-            font-weight: 800;
-            text-decoration: none;
-        }
-
-        .detail-logo span {
-            color: var(--deep-sage);
-        }
-
-        .back-link {
-            color: var(--deep-sage);
-            font-size: 13px;
+            color: var(--burgundy);
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
             font-weight: 700;
             text-decoration: none;
         }
 
-        .detail-card {
-            background: white;
-            padding: 35px;
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            box-shadow: var(--shadow);
+        .detail-logo span {
+            color: var(--rose);
         }
 
-        .detail-heading {
-            text-align: center;
-            margin-bottom: 25px;
-        }
-
-        .detail-eyebrow {
-            color: var(--deep-sage);
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        .detail-heading h1 {
-            color: var(--dark-green);
-            font-family: 'Playfair Display', serif;
-            font-size: 36px;
-            margin-top: 10px;
-        }
-
-        .item-image {
-            width: 100%;
-            max-height: 350px;
-            object-fit: contain;
-            background: var(--sage-light);
-            border-radius: 13px;
-            margin: 15px 0 25px;
-        }
-
-        .item-name {
-            color: var(--dark-green);
-            font-family: 'Playfair Display', serif;
-            font-size: 27px;
-            margin-bottom: 20px;
-        }
-
-        .item-info {
-            padding: 13px 0;
-            border-bottom: 1px solid var(--border);
-            color: var(--muted);
-            font-size: 14px;
-            line-height: 1.7;
-            overflow-wrap: anywhere;
-        }
-
-        .item-info strong {
-            color: var(--text);
-            display: inline-block;
-            min-width: 115px;
-        }
-
-        .action-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 25px;
-        }
-
-        .action-link {
-            display: inline-block;
-            padding: 12px 17px;
-            border-radius: 8px;
-            background: var(--sage-light);
-            color: var(--deep-sage);
+        .back-link {
+            color: var(--mauve);
             font-size: 13px;
             font-weight: 700;
             text-decoration: none;
             transition: 0.3s;
         }
 
-        .action-link:hover {
-            background: var(--deep-sage);
+        .back-link:hover {
+            color: var(--rose);
+        }
+
+        .detail-card {
+            background: var(--white);
+            padding: 38px;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            box-shadow: 0 15px 45px rgba(53,28,43,0.09);
+        }
+
+        .detail-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .detail-eyebrow {
+            display: inline-block;
+            color: var(--rose);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .detail-heading h1 {
+            color: var(--burgundy);
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            margin: 10px 0;
+        }
+
+        .heading-line {
+            width: 55px;
+            height: 3px;
+            margin: 15px auto 0;
+            background: var(--rose);
+            border-radius: 10px;
+        }
+
+        .item-image {
+            width: 100%;
+            max-height: 390px;
+            object-fit: contain;
+            background: #F8F1EB;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            margin: 5px 0 28px;
+            padding: 10px;
+        }
+
+        .item-name {
+            color: var(--burgundy);
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            margin-bottom: 22px;
+            overflow-wrap: anywhere;
+        }
+
+        .item-info {
+            display: flex;
+            gap: 15px;
+            padding: 15px 16px;
+            border-bottom: 1px solid #F0E7E2;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .item-info:nth-of-type(even) {
+            background: #FCF9F6;
+            border-radius: 8px;
+        }
+
+        .item-info strong {
+            color: var(--burgundy);
+            min-width: 125px;
+            font-weight: 700;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .action-link {
+            display: inline-block;
+            padding: 13px 19px;
+            border-radius: 9px;
+            background: var(--burgundy);
             color: white;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .action-link:hover {
+            background: var(--rose);
+            color: white;
+            transform: translateY(-2px);
         }
 
         .delete-link {
-            background: #F9EDEC;
+            background: #F8E9E8;
             color: #A34E49;
         }
 
@@ -142,33 +196,34 @@
         }
 
         .confirmation-section {
-            margin-top: 30px;
-            padding: 25px;
-            background: var(--sage-light);
+            margin-top: 32px;
+            padding: 26px;
+            background: #F8F0EA;
             border: 1px solid var(--border);
-            border-radius: 13px;
+            border-left: 4px solid var(--rose);
+            border-radius: 14px;
         }
 
         .confirmation-section h3 {
-            color: var(--dark-green);
+            color: var(--burgundy);
             font-family: 'Playfair Display', serif;
-            font-size: 22px;
-            margin-bottom: 15px;
+            font-size: 23px;
+            margin: 0 0 14px;
         }
 
         .confirmation-section p {
             color: var(--muted);
             font-size: 13px;
-            line-height: 1.7;
-            margin-bottom: 12px;
+            line-height: 1.8;
+            margin-bottom: 16px;
         }
 
         .confirm-button {
-            padding: 13px 20px;
-            background: var(--deep-sage);
+            padding: 13px 21px;
+            background: var(--burgundy);
             color: white;
             border: none;
-            border-radius: 8px;
+            border-radius: 9px;
             font-family: 'DM Sans', sans-serif;
             font-size: 13px;
             font-weight: 700;
@@ -177,45 +232,53 @@
         }
 
         .confirm-button:hover {
-            background: var(--dark-green);
+            background: var(--rose);
+            transform: translateY(-2px);
         }
 
         .detail-footer {
             text-align: center;
-            margin-top: 28px;
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
         }
 
         .detail-footer a {
-            color: var(--deep-sage);
+            color: var(--mauve);
             font-size: 13px;
             font-weight: 700;
             text-decoration: none;
+            transition: 0.3s;
         }
 
-        .detail-footer a:hover,
-        .back-link:hover {
-            color: var(--dark-green);
+        .detail-footer a:hover {
+            color: var(--rose);
         }
 
         @media (max-width: 600px) {
             .detail-page {
-                padding: 30px 15px;
+                padding: 25px 13px;
             }
 
             .detail-card {
-                padding: 23px 18px;
+                padding: 25px 18px;
             }
 
             .detail-heading h1 {
-                font-size: 30px;
+                font-size: 31px;
             }
 
             .item-name {
-                font-size: 23px;
+                font-size: 24px;
+            }
+
+            .item-info {
+                flex-direction: column;
+                gap: 3px;
             }
 
             .item-info strong {
-                min-width: 100px;
+                min-width: auto;
             }
 
             .action-buttons {
@@ -223,7 +286,15 @@
             }
 
             .action-link {
-                text-align: center;
+                width: 100%;
+            }
+
+            .confirmation-section {
+                padding: 20px;
+            }
+
+            .detail-topbar {
+                align-items: flex-start;
             }
         }
     </style>
@@ -236,7 +307,7 @@
 
         <div class="detail-topbar">
             <a href="/" class="detail-logo">
-                UniFind<span>.</span>
+                UNIFOUND<span>.</span>
             </a>
 
             <a href="{% url 'item_list' %}" class="back-link">
@@ -249,6 +320,7 @@
             <header class="detail-heading">
                 <span class="detail-eyebrow">CAMPUS LOST & FOUND</span>
                 <h1>Item Details</h1>
+                <div class="heading-line"></div>
             </header>
 
             {% if item.image %}
@@ -263,43 +335,43 @@
 
             <div class="item-info">
                 <strong>Type:</strong>
-                {{ item.get_item_type_display }}
+                <span>{{ item.get_item_type_display }}</span>
             </div>
 
             <div class="item-info">
                 <strong>Category:</strong>
-                {{ item.category }}
+                <span>{{ item.category }}</span>
             </div>
 
             <div class="item-info">
                 <strong>Description:</strong>
-                {{ item.description }}
+                <span>{{ item.description }}</span>
             </div>
 
             <div class="item-info">
                 <strong>Date:</strong>
-                {{ item.date }}
+                <span>{{ item.date }}</span>
             </div>
 
             <div class="item-info">
                 <strong>Location:</strong>
-                {{ item.location }}
+                <span>{{ item.location }}</span>
             </div>
 
             <div class="item-info">
                 <strong>Status:</strong>
-                {{ item.get_status_display }}
+                <span>{{ item.get_status_display }}</span>
             </div>
 
             <div class="item-info">
                 <strong>Reported On:</strong>
-                {{ item.created_at }}
+                <span>{{ item.created_at }}</span>
             </div>
 
             {% if approved_claim %}
                 <div class="item-info">
                     <strong>Claim Status:</strong>
-                    {{ approved_claim.get_status_display }}
+                    <span>{{ approved_claim.get_status_display }}</span>
                 </div>
             {% endif %}
 
