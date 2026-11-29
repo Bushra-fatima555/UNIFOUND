@@ -15,6 +15,7 @@ def landing(request):
     return render(request, 'landing.html')
 
 
+
 def signup(request):
 
     if request.user.is_authenticated:
@@ -24,23 +25,22 @@ def signup(request):
 
     if request.method == 'POST':
 
-        full_name = request.POST.get('full_name', '').strip()
-        username = request.POST.get('username', '').strip()
+        first_name = request.POST.get('first_name', '').strip()
+        last_name = request.POST.get('last_name', '').strip()
         email = request.POST.get('email', '').strip()
         roll_number = request.POST.get('roll_number', '').strip()
         department = request.POST.get('department', '').strip()
         semester = request.POST.get('semester', '').strip()
         password = request.POST.get('password', '')
-        confirm_password = request.POST.get(
-            'confirm_password',
-            request.POST.get('password2', '')
-        )
+        confirm_password = request.POST.get('confirm_password', '')
 
-        if not username:
-            username = roll_number
+        full_name = f"{first_name} {last_name}".strip()
+
+        # Generate username automatically using roll number
+        username = roll_number
 
         if not all([
-            full_name, username, email, roll_number,
+            first_name, last_name, email, roll_number,
             department, semester, password, confirm_password
         ]):
             messages.error(
@@ -58,7 +58,10 @@ def signup(request):
             )
 
         elif User.objects.filter(username=username).exists():
-            messages.error(request, 'Username already exists.')
+            messages.error(
+                request,
+                'This roll number is already being used.'
+            )
 
         elif User.objects.filter(email=email).exists():
             messages.error(request, 'Email already exists.')
@@ -95,7 +98,8 @@ def signup(request):
                         username=username,
                         email=email,
                         password=password,
-                        first_name=full_name,
+                        first_name=first_name,
+                        last_name=last_name,
                         is_staff=False,
                         is_superuser=False
                     )
@@ -118,7 +122,7 @@ Welcome to UNIFOUND!
 
 Your student account has been successfully created.
 
-You can now log in and use the University Campus Lost and Found Management System.
+You can now log in using your roll number and password.
 
 Thank you,
 UNIFOUND Team
@@ -146,10 +150,11 @@ UNIFOUND Team
             except IntegrityError:
                 messages.error(
                     request,
-                    'Username, email or roll number is already registered.'
+                    'Roll number, email or account is already registered.'
                 )
 
     return render(request, 'signup.html')
+
 
 
 def login(request):

@@ -1,4 +1,3 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -340,6 +339,52 @@
             cursor: pointer;
         }
 
+        /* PASSWORD VISIBILITY TOGGLE */
+
+        .password-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .password-wrapper input {
+            padding-right: 48px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            top: 50%;
+            right: 13px;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+        }
+
+        .toggle-password:hover {
+            color: var(--wine);
+        }
+
+        .toggle-password:focus-visible {
+            outline: 2px solid var(--rose);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        .toggle-password svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
         .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -590,41 +635,47 @@
 
                 {% csrf_token %}
 
-                <div class="form-group">
+                <!-- FIRST NAME AND LAST NAME -->
+                <div class="form-row">
 
-                    <label for="full_name">Full Name</label>
+                    <div class="form-group">
 
-                    <input
-                        type="text"
-                        id="full_name"
-                        name="full_name"
-                        placeholder="Enter your full name"
-                        autocomplete="name"
-                        value="{{ request.POST.full_name|default:'' }}"
-                        required
-                    >
+                        <label for="first_name">First Name</label>
+
+                        <input
+                            type="text"
+                            id="first_name"
+                            name="first_name"
+                            placeholder="Enter your first name"
+                            autocomplete="given-name"
+                            value="{{ request.POST.first_name|default:'' }}"
+                            maxlength="150"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="last_name">Last Name</label>
+
+                        <input
+                            type="text"
+                            id="last_name"
+                            name="last_name"
+                            placeholder="Enter your last name"
+                            autocomplete="family-name"
+                            value="{{ request.POST.last_name|default:'' }}"
+                            maxlength="150"
+                            required
+                        >
+
+                    </div>
 
                 </div>
 
 
-                <!-- NEW USERNAME FIELD -->
-                <div class="form-group">
-
-                    <label for="username">Username</label>
-
-                    <input
-                        type="text"
-                        id="username"
-                        name="username"
-                        placeholder="Choose a unique username"
-                        autocomplete="username"
-                        value="{{ request.POST.username|default:'' }}"
-                        required
-                    >
-
-                </div>
-
-
+                <!-- UNIVERSITY EMAIL -->
                 <div class="form-group">
 
                     <label for="email">University Email</label>
@@ -642,6 +693,7 @@
                 </div>
 
 
+                <!-- ROLL NUMBER -->
                 <div class="form-group">
 
                     <label for="roll_number">Roll Number</label>
@@ -658,6 +710,7 @@
                 </div>
 
 
+                <!-- DEPARTMENT AND SEMESTER -->
                 <div class="form-row">
 
                     <div class="form-group">
@@ -709,40 +762,77 @@
                 </div>
 
 
+                <!-- PASSWORD -->
                 <div class="form-group">
 
                     <label for="password">Password</label>
 
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Create a password"
-                        autocomplete="new-password"
-                        minlength="8"
-                        required
-                    >
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="password"
+                            aria-label="Show password"
+                            aria-pressed="false"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+
+                    </div>
 
                 </div>
 
 
+                <!-- CONFIRM PASSWORD -->
                 <div class="form-group">
 
                     <label for="confirm_password">Confirm Password</label>
 
-                    <input
-                        type="password"
-                        id="confirm_password"
-                        name="confirm_password"
-                        placeholder="Enter your password again"
-                        autocomplete="new-password"
-                        minlength="8"
-                        required
-                    >
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="confirm_password"
+                            name="confirm_password"
+                            placeholder="Enter your password again"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="confirm_password"
+                            aria-label="Show confirm password"
+                            aria-pressed="false"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+
+                    </div>
 
                 </div>
 
 
+                <!-- SUBMIT BUTTON -->
                 <button type="submit" class="signup-button">
                     Create Student Account
                     <span>→</span>
@@ -751,12 +841,14 @@
             </form>
 
 
+            <!-- LOGIN LINK -->
             <p class="login-text">
                 Already have an account?
                 <a href="{% url 'login' %}">Log in</a>
             </p>
 
 
+            <!-- PRIVACY NOTE -->
             <p class="privacy-note">
                 By creating an account, you agree to use UniFind
                 responsibly as a member of your university community.
@@ -767,6 +859,44 @@
     </main>
 
 </div>
+
+
+<!-- PASSWORD SHOW/HIDE JAVASCRIPT -->
+<script>
+    document.querySelectorAll(".toggle-password").forEach((button) => {
+
+        button.addEventListener("click", () => {
+
+            const input = document.getElementById(button.dataset.target);
+            const isPasswordHidden = input.type === "password";
+
+            input.type = isPasswordHidden ? "text" : "password";
+
+            button.setAttribute("aria-pressed", String(isPasswordHidden));
+
+            button.setAttribute(
+                "aria-label",
+                isPasswordHidden ? "Hide password" : "Show password"
+            );
+
+            button.innerHTML = isPasswordHidden
+
+                ? `<svg viewBox="0 0 24 24" aria-hidden="true">
+                       <path d="M3 3l18 18"></path>
+                       <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"></path>
+                       <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.7 17.7 0 0 1-3.1 3.8"></path>
+                       <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.1 0 2.1-.2 3-.5"></path>
+                   </svg>`
+
+                : `<svg viewBox="0 0 24 24" aria-hidden="true">
+                       <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path>
+                       <circle cx="12" cy="12" r="3"></circle>
+                   </svg>`;
+
+        });
+
+    });
+</script>
 
 </body>
 </html>
