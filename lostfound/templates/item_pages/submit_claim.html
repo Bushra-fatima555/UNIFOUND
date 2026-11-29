@@ -129,9 +129,9 @@
             font-weight: 700;
         }
 
-        textarea,
-        select {
+        textarea {
             width: 100%;
+            min-height: 155px;
             padding: 14px;
             border: 1px solid var(--border);
             border-radius: 10px;
@@ -140,26 +140,18 @@
             background: #FCF9F6;
             color: var(--text);
             outline: none;
+            resize: vertical;
             transition: 0.3s;
         }
 
-        textarea {
-            min-height: 145px;
-            resize: vertical;
-        }
-
-        select:focus,
         textarea:focus {
             border-color: var(--rose);
             box-shadow: 0 0 0 3px rgba(183,110,121,0.14);
             background: white;
         }
 
-        .errorlist {
-            color: #B3261E;
-            font-size: 12px;
-            margin-top: 8px;
-            padding-left: 18px;
+        textarea::placeholder {
+            color: #A99AA0;
         }
 
         .form-note {
@@ -167,6 +159,36 @@
             font-size: 11px;
             line-height: 1.7;
             margin-top: 9px;
+        }
+
+        .verification-box {
+            margin-top: 25px;
+            padding: 18px;
+            background: #F8F0EA;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+        }
+
+        .verification-title {
+            color: var(--burgundy);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .verification-box ul {
+            margin: 0;
+            padding-left: 20px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        .errorlist {
+            color: #B3261E;
+            font-size: 12px;
+            margin-top: 8px;
+            padding-left: 18px;
         }
 
         .buttons {
@@ -254,39 +276,43 @@
 
     <div class="heading">
         <span class="eyebrow">CAMPUS LOST & FOUND</span>
+
         <h2>Submit Claim</h2>
+
         <div class="heading-line"></div>
+
         <p class="description">
-            Provide the required information to verify your ownership
-            and request the return of your lost item.
+            Think this item belongs to you?
+            Tell us how you can identify it so its ownership
+            can be verified.
         </p>
     </div>
 
     <div class="item-box">
         You are submitting a claim for:
+
         <span class="item-name">{{ item.item_name }}</span>
     </div>
 
     <form method="POST">
         {% csrf_token %}
 
-        <div class="form-group">
-            <label for="{{ form.lost_item.id_for_label }}">
-                Select Your Lost Item
-            </label>
+        <div class="verification-box">
+            <div class="verification-title">
+                Ownership Verification
+            </div>
 
-            {{ form.lost_item }}
-
-            {{ form.lost_item.errors }}
-
-            <p class="form-note">
-                Select the lost item that matches the found item.
-            </p>
+            <ul>
+                <li>Describe the item's colour and design.</li>
+                <li>Mention any unique marks or scratches.</li>
+                <li>Explain any personal details that identify it.</li>
+            </ul>
         </div>
 
         <div class="form-group">
+
             <label for="{{ form.claim_message.id_for_label }}">
-                Why does this item belong to you?
+                How can you identify this item?
             </label>
 
             {{ form.claim_message }}
@@ -294,8 +320,10 @@
             {{ form.claim_message.errors }}
 
             <p class="form-note">
-                Provide details that can help verify your ownership.
+                Provide specific details that can help verify
+                that this item belongs to you.
             </p>
+
         </div>
 
         <div class="buttons">
@@ -309,6 +337,7 @@
             </a>
 
         </div>
+
     </form>
 
     <div class="footer">

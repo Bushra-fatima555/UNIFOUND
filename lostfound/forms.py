@@ -19,69 +19,40 @@ class ItemForm(forms.ModelForm):
         ]
 
         widgets = {
-            'item_name': forms.TextInput(
-                attrs={
-                    'class': 'form-control',
-                    'placeholder': 'Enter item name'
-                }
-            ),
+            'item_name': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Enter item name'
+            }),
 
-            'description': forms.Textarea(
-                attrs={
-                    'class': 'form-control',
-                    'placeholder': 'Describe your item',
-                    'rows': 4
-                }
-            ),
+            'description': forms.Textarea(attrs={
+                'class': 'form-control',
+                'placeholder': 'Describe your item',
+                'rows': 4
+            }),
 
-            'date': forms.DateInput(
-                attrs={
-                    'type': 'date',
-                    'class': 'form-control'
-                }
-            ),
+            'date': forms.DateInput(attrs={
+                'type': 'date',
+                'class': 'form-control'
+            }),
 
-            'location': forms.TextInput(
-                attrs={
-                    'class': 'form-control',
-                    'placeholder': 'Enter location'
-                }
-            ),
+            'location': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Enter location'
+            }),
         }
 
 
 class ClaimForm(forms.ModelForm):
 
-    lost_item = forms.ModelChoiceField(
-        queryset=Item.objects.none(),
-        required=True,
-        empty_label="Select your lost item",
-        label="Select your Lost Item"
-    )
-
     class Meta:
         model = Claim
-        fields = ['lost_item', 'claim_message']
+        fields = ['claim_message']
 
         widgets = {
-            'claim_message': forms.Textarea(
-                attrs={
-                    'class': 'form-control',
-                    'placeholder': 'Explain why this item belongs to you',
-                    'rows': 4
-                }
-            )
+            'claim_message': forms.Textarea(attrs={
+                'class': 'form-control',
+                'placeholder': 'Explain why this item belongs to you. Provide identifying details.',
+                'rows': 5,
+                'required': True
+            })
         }
-
-    def __init__(self, *args, user=None, **kwargs):
-        super().__init__(*args, **kwargs)
-
-        # Show ACTIVE LOST items from ALL student accounts
-        self.fields['lost_item'].queryset = Item.objects.filter(
-            item_type='LOST',
-            status='ACTIVE'
-        ).order_by('-created_at')
-
-        self.fields['lost_item'].widget.attrs.update({
-            'class': 'form-control'
-        })

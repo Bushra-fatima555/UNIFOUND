@@ -108,23 +108,15 @@ def submit_claim(request, id):
         return redirect('item_detail', id=item.id)
 
     if request.method == 'POST':
-        form = ClaimForm(request.POST, user=request.user)
+
+        form = ClaimForm(request.POST)
 
         if form.is_valid():
-
-            lost_item = form.cleaned_data['lost_item']
-
-            if (
-                lost_item.user != request.user
-                or lost_item.item_type != 'LOST'
-                or lost_item.status != 'ACTIVE'
-            ):
-                return redirect('item_detail', id=item.id)
 
             claim = form.save(commit=False)
             claim.item = item
             claim.claimant = request.user
-            claim.lost_item = lost_item
+            claim.lost_item = None
             claim.save()
 
             item.status = 'CLAIM_PENDING'
@@ -133,7 +125,7 @@ def submit_claim(request, id):
             return redirect('item_detail', id=item.id)
 
     else:
-        form = ClaimForm(user=request.user)
+        form = ClaimForm()
 
     return render(
         request,

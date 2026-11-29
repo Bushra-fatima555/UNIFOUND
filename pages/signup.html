@@ -607,6 +607,24 @@
                 </div>
 
 
+                <!-- NEW USERNAME FIELD -->
+                <div class="form-group">
+
+                    <label for="username">Username</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Choose a unique username"
+                        autocomplete="username"
+                        value="{{ request.POST.username|default:'' }}"
+                        required
+                    >
+
+                </div>
+
+
                 <div class="form-group">
 
                     <label for="email">University Email</label>

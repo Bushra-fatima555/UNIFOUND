@@ -5,8 +5,8 @@ from django.contrib.auth import authenticate
 from django.contrib.auth import login as auth_login
 from django.contrib.auth import logout as auth_logout
 from django.contrib.auth.models import User
-from django.db import transaction
-from django.db import IntegrityError
+from django.db import transaction, IntegrityError
+from django.core.mail import send_mail
 
 from .models import StudentProfile
 
@@ -40,35 +40,52 @@ def signup(request):
             username = roll_number
 
         if not all([
-            full_name, username, roll_number,
+            full_name, username, email, roll_number,
             department, semester, password, confirm_password
         ]):
-            messages.error(request, 'Please fill in all required fields.')
+            messages.error(
+                request,
+                'Please fill in all required fields.'
+            )
 
         elif password != confirm_password:
             messages.error(request, 'Passwords do not match.')
 
         elif len(password) < 8:
-            messages.error(request, 'Password must contain at least 8 characters.')
+            messages.error(
+                request,
+                'Password must contain at least 8 characters.'
+            )
 
         elif User.objects.filter(username=username).exists():
             messages.error(request, 'Username already exists.')
 
-        elif User.objects.filter(email=email).exists() and email:
+        elif User.objects.filter(email=email).exists():
             messages.error(request, 'Email already exists.')
 
         elif StudentProfile.objects.filter(
             roll_number=roll_number
         ).exists():
-            messages.error(request, 'Roll number already registered.')
+            messages.error(
+                request,
+                'Roll number already registered.'
+            )
 
-        elif department not in dict(StudentProfile.DEPARTMENT_CHOICES):
-            messages.error(request, 'Please select a valid department.')
+        elif department not in dict(
+            StudentProfile.DEPARTMENT_CHOICES
+        ):
+            messages.error(
+                request,
+                'Please select a valid department.'
+            )
 
         elif not semester.isdigit() or int(semester) not in dict(
             StudentProfile.SEMESTER_CHOICES
         ):
-            messages.error(request, 'Please select a valid semester.')
+            messages.error(
+                request,
+                'Please select a valid semester.'
+            )
 
         else:
             try:
@@ -91,10 +108,39 @@ def signup(request):
                         semester=int(semester)
                     )
 
-                messages.success(
-                    request,
-                    'Account created successfully. Please log in.'
-                )
+                # Send welcome email after account creation
+                try:
+                    send_mail(
+                        subject='Welcome to UNIFOUND!',
+                        message=f'''Hello {full_name},
+
+Welcome to UNIFOUND!
+
+Your student account has been successfully created.
+
+You can now log in and use the University Campus Lost and Found Management System.
+
+Thank you,
+UNIFOUND Team
+''',
+                        from_email=None,
+                        recipient_list=[email],
+                        fail_silently=False,
+                    )
+
+                    messages.success(
+                        request,
+                        'Account created successfully! Welcome email sent. Please log in.'
+                    )
+
+                except Exception as e:
+                    print('SIGNUP EMAIL ERROR:', e)
+
+                    messages.warning(
+                        request,
+                        'Account created successfully, but welcome email could not be sent. Please check your email settings.'
+                    )
+
                 return redirect('login')
 
             except IntegrityError:
@@ -133,7 +179,10 @@ def login(request):
 
             return redirect('item_list')
 
-        messages.error(request, 'Invalid username or password.')
+        messages.error(
+            request,
+            'Invalid username or password.'
+        )
 
     return render(request, 'login.html')
 
