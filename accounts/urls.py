@@ -46,5 +46,5 @@ urlpatterns = [
         ),
         name='password_reset_complete'
     ),
-    path('admin/login/', views.admin_login, name='admin_login'),
+    
 ]
