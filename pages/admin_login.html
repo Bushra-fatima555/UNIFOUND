@@ -1,0 +1,178 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>UniFind | Admin Login</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <main class="page-wrapper">
+
+        <!-- LEFT BRANDING SECTION -->
+        <section class="welcome-section">
+
+            <a href="/" class="logo">
+                <div class="logo-icon">U</div>
+                <span>UniFind<span class="logo-dot">.</span></span>
+            </a>
+
+            <div class="welcome-content">
+
+                <span class="eyebrow">✳ UNIFIND ADMINISTRATION</span>
+
+                <h1>
+                    Welcome<br>
+                    <span>back.</span>
+                </h1>
+
+                <p>
+                    Manage your university community,
+                    oversee activities and keep everything
+                    running smoothly with UniFind.
+                </p>
+
+                <div class="campus-illustration">
+                    <div class="illustration-circle circle-one"></div>
+                    <div class="illustration-circle circle-two"></div>
+
+                    <div class="campus-card">
+                        <div class="campus-building">
+
+                            <div class="building-roof"></div>
+
+                            <div class="building-body">
+
+                                <div class="building-columns">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+
+                                <div class="building-door"></div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="welcome-footer">
+                <span>Made for students, by students.</span>
+                <span>© 2026 UniFind</span>
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT ADMIN LOGIN SECTION -->
+        <section class="signup-section">
+
+            <div class="signup-container">
+
+                <div class="form-heading">
+
+                    <span class="form-label">ADMIN LOGIN</span>
+
+                    <h2>Admin Portal</h2>
+
+                    <p>
+                        Sign in to manage and oversee your
+                        university community.
+                    </p>
+
+                </div>
+
+
+                <form class="signup-form" method="POST">
+
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label for="email">Official Email</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your official email"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="admin_id">Admin ID</label>
+
+                        <input
+                            type="text"
+                            id="admin_id"
+                            name="admin_id"
+                            placeholder="Enter your admin ID"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="login-options">
+
+                        <label class="remember-me">
+                            <input type="checkbox" name="remember">
+                            Remember me
+                        </label>
+
+                        <a href="#" class="forgot-link">
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+
+                    <button type="button" class="signup-button">
+                        Admin Log In <span>→</span>
+                    </button>
+
+                </form>
+
+
+                <p class="login-text">
+                    Return to
+                    <a href="/">UniFind Home</a>
+                </p>
+
+
+                <p class="privacy-note">
+                    This portal is intended for authorized
+                    UniFind administrators only.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

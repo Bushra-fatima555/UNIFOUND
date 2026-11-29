@@ -157,40 +157,39 @@ UNIFOUND Team
 
 
 
-def login(request):
 
+def login(request):
     if request.user.is_authenticated:
         if request.user.is_staff:
             return redirect('dashboard')
         return redirect('item_list')
 
     if request.method == 'POST':
-
-        username = request.POST.get('username', '').strip()
+        email = request.POST.get('email', '').strip()
         password = request.POST.get('password', '')
 
-        user = authenticate(
-            request,
-            username=username,
-            password=password
-        )
+        user_record = User.objects.filter(
+            email__iexact=email
+        ).first()
 
-        if user is not None:
+        if user_record:
+            user = authenticate(
+                request,
+                username=user_record.username,
+                password=password
+            )
 
-            auth_login(request, user)
+            if user is not None:
+                auth_login(request, user)
 
-            if user.is_staff:
-                return redirect('dashboard')
+                if user.is_staff:
+                    return redirect('dashboard')
 
-            return redirect('item_list')
+                return redirect('item_list')
 
-        messages.error(
-            request,
-            'Invalid username or password.'
-        )
+        messages.error(request, 'Invalid email or password.')
 
     return render(request, 'login.html')
-
 
 def logout(request):
 
@@ -200,3 +199,5 @@ def logout(request):
         return redirect('landing')
 
     return redirect('landing')
+def admin_login(request):
+    return render(request, 'admin_login.html')

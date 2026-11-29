@@ -436,6 +436,10 @@
             color: var(--wine);
         }
 
+        .admin-login-text {
+            margin-top: 13px;
+        }
+
         .privacy-note {
             text-align: center;
             font-size: 10px;
@@ -501,6 +505,8 @@
 
 <main class="page-wrapper">
 
+    <!-- LEFT WELCOME PANEL -->
+
     <section class="welcome-section">
 
         <a href="{% url 'landing' %}" class="logo">
@@ -551,6 +557,8 @@
 
     </section>
 
+    <!-- RIGHT LOGIN PANEL -->
+
     <section class="signup-section">
 
         <div class="signup-container">
@@ -573,16 +581,21 @@
                     {% endfor %}
                 {% endif %}
 
+                <!-- UNIVERSITY EMAIL -->
+
                 <div class="form-group">
-                    <label for="username">Roll Number</label>
+                    <label for="email">University Email</label>
                     <input
-                        type="text"
-                        id="username"
-                        name="username"
-                        placeholder="Enter your university roll number"
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your university email"
+                        autocomplete="email"
                         required
                     >
                 </div>
+
+                <!-- PASSWORD -->
 
                 <div class="form-group">
                     <label for="password">Password</label>
@@ -591,6 +604,7 @@
                         id="password"
                         name="password"
                         placeholder="Enter your password"
+                        autocomplete="current-password"
                         required
                     >
                 </div>
@@ -618,9 +632,18 @@
 
             </form>
 
+            <!-- STUDENT SIGNUP LINK -->
+
             <p class="login-text">
                 Don't have an account?
                 <a href="{% url 'signup' %}">Create an account</a>
+            </p>
+
+            <!-- ADMIN LOGIN LINK -->
+
+            <p class="login-text admin-login-text">
+                Are you an admin?
+                <a href="/admin/login/">Admin Login</a>
             </p>
 
             <p class="privacy-note">
