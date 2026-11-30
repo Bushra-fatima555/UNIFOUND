@@ -1,4 +1,4 @@
-<<<<<<< Updated upstream
+
 from django.test import TestCase
 from django.urls import reverse
 from django.contrib.auth.models import User
@@ -21,6 +21,31 @@ class AdminPanelTests(TestCase):
             is_staff=False
         )
 
+    # Login Tests
+
+    def test_admin_login(self):
+        result = self.client.login(
+            username='testadmin',
+            password='testpass123'
+        )
+        self.assertTrue(result)
+
+    def test_student_login(self):
+        result = self.client.login(
+            username='teststudent',
+            password='testpass123'
+        )
+        self.assertTrue(result)
+
+    def test_invalid_login(self):
+        result = self.client.login(
+            username='wronguser',
+            password='wrongpassword'
+        )
+        self.assertFalse(result)
+
+    # Dashboard Tests
+
     def test_admin_can_open_dashboard(self):
         self.client.force_login(self.admin)
         response = self.client.get(reverse('dashboard'))
@@ -31,10 +56,24 @@ class AdminPanelTests(TestCase):
         response = self.client.get(reverse('dashboard'))
         self.assertEqual(response.status_code, 302)
 
+    # Student Management Tests
+
     def test_admin_can_open_manage_students(self):
         self.client.force_login(self.admin)
         response = self.client.get(reverse('manage_students'))
         self.assertEqual(response.status_code, 200)
+
+    def test_student_status_update_requires_post(self):
+        self.client.force_login(self.admin)
+        response = self.client.get(
+            reverse(
+                'toggle_student_status',
+                args=[self.student.id]
+            )
+        )
+        self.assertEqual(response.status_code, 405)
+
+    # Claim Management Tests
 
     def test_admin_can_open_manage_claims(self):
         self.client.force_login(self.admin)
@@ -57,6 +96,22 @@ class AdminPanelTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Test Wallet')
 
+    def test_claim_status_update_requires_post(self):
+        claim = Claim.objects.create(
+            claimant_name='Test Student',
+            item_name='Test Book',
+            claim_message='Testing'
+        )
+
+        self.client.force_login(self.admin)
+        response = self.client.get(
+            f'/admin-dashboard/update-claim/{claim.id}/'
+        )
+
+        self.assertEqual(response.status_code, 405)
+
+    # Lost and Found Management Tests
+
     def test_admin_can_open_lostfound_reports(self):
         self.client.force_login(self.admin)
         response = self.client.get(
@@ -70,6 +125,8 @@ class AdminPanelTests(TestCase):
             reverse('manage_lostfound_claims')
         )
         self.assertEqual(response.status_code, 200)
+
+    # Feedback Management Tests
 
     def test_admin_can_open_feedback(self):
         self.client.force_login(self.admin)
@@ -101,134 +158,3 @@ class AdminPanelTests(TestCase):
             reverse('manage_feedback')
         )
         self.assertEqual(response.status_code, 302)
-
-    def test_claim_status_update_requires_post(self):
-        claim = Claim.objects.create(
-            claimant_name='Test Student',
-            item_name='Test Book',
-            claim_message='Testing'
-        )
-
-        self.client.force_login(self.admin)
-        response = self.client.get(
-            f'/admin-dashboard/update-claim/{claim.id}/'
-        )
-
-        self.assertEqual(response.status_code, 405)
-
-    def test_student_status_update_requires_post(self):
-        self.client.force_login(self.admin)
-        response = self.client.get(
-            reverse(
-                'toggle_student_status',
-                args=[self.student.id]
-            )
-        )
-
-        self.assertEqual(response.status_code, 405)
-=======
-
-from django.test import TestCase
-from django.contrib.auth.models import User
-from django.urls import reverse
-
-
-class AdminModuleTests(TestCase):
-
-    def setUp(self):
-        # Create test admin
-        self.admin = User.objects.create_user(
-            username='testadmin',
-            password='testpassword123',
-            is_staff=True
-        )
-
-        # Create test student
-        self.student = User.objects.create_user(
-            username='teststudent',
-            password='testpassword123',
-            is_staff=False
-        )
-
-    # 1. Admin Login Test
-    def test_admin_login(self):
-        result = self.client.login(
-            username='testadmin',
-            password='testpassword123'
-        )
-
-        self.assertTrue(result)
-
-    # 2. Student Login Test
-    def test_student_login(self):
-        result = self.client.login(
-            username='teststudent',
-            password='testpassword123'
-        )
-
-        self.assertTrue(result)
-
-    # 3. Invalid Login Test
-    def test_invalid_login(self):
-        result = self.client.login(
-            username='wronguser',
-            password='wrongpassword'
-        )
-
-        self.assertFalse(result)
-
-    # 4. Admin Dashboard Test
-    def test_admin_dashboard_access(self):
-        self.client.login(
-            username='testadmin',
-            password='testpassword123'
-        )
-
-        response = self.client.get(reverse('dashboard'))
-
-        self.assertEqual(response.status_code, 200)
-
-    # 5. Student Management Test
-    def test_manage_students_access(self):
-        self.client.login(
-            username='testadmin',
-            password='testpassword123'
-        )
-
-        response = self.client.get(reverse('manage_students'))
-
-        self.assertEqual(response.status_code, 200)
-
-    # 6. Claims Management Test
-    def test_manage_claims_access(self):
-        self.client.login(
-            username='testadmin',
-            password='testpassword123'
-        )
-
-        response = self.client.get(reverse('manage_claims'))
-
-        self.assertEqual(response.status_code, 200)
-
-    # 7. Report Management Test
-    def test_manage_reports_access(self):
-        self.client.login(
-            username='testadmin',
-            password='testpassword123'
-        )
-
-        response = self.client.get(reverse('manage_reports'))
-
-        self.assertEqual(response.status_code, 200)
-
-    # 8. Feedback Management Test
-    def test_manage_feedback_access(self):
-        self.client.login(
-            username='testadmin',
-            password='testpassword123'
-        )
-
-        response = self.client.get(reverse('manage_feedback'))
-
-        self.assertEqual(response.status_code, 200)
->>>>>>> Stashed changes
