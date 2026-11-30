@@ -197,3 +197,10 @@ PASSWORD_RESET_TIMEOUT = 3600
 EMAIL_SUBJECT_PREFIX = "[UNIFOUND] "
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
+# Use simple static files storage during automated tests
+import sys
+
+if "test" in sys.argv:
+    STORAGES["staticfiles"] = {
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+    }
