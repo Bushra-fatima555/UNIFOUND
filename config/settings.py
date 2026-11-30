@@ -18,6 +18,13 @@ ALLOWED_HOSTS = os.environ.get(
     "ALLOWED_HOSTS",
     "localhost,127.0.0.1"
 ).split(",")
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.environ.get(
+        "CSRF_TRUSTED_ORIGINS", ""
+    ).split(",")
+    if origin.strip()
+]
 
 # LOGIN SETTINGS
 
@@ -188,3 +195,5 @@ MEDIA_ROOT = BASE_DIR / 'media'
 PASSWORD_RESET_TIMEOUT = 3600
 
 EMAIL_SUBJECT_PREFIX = "[UNIFOUND] "
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
