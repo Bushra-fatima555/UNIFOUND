@@ -27,7 +27,9 @@ jobs:
           python-version: '3.12'
 
       - name: Install Dependencies
-        run: pip install Django Pillow
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
 
       - name: Check Python Syntax
         run: python -m compileall -q .
@@ -52,7 +54,9 @@ jobs:
           python-version: '3.12'
 
       - name: Install Dependencies
-        run: pip install Django Pillow
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
 
       - name: Run Django Tests
         env:
@@ -74,7 +78,9 @@ jobs:
           python-version: '3.12'
 
       - name: Install Dependencies
-        run: pip install Django Pillow
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
 
       - name: Check Database Migrations
         env:
