@@ -159,7 +159,6 @@ def claim_requests(request, id):
         }
     )
 
-
 # Approve or Reject Claim Request
 @login_required
 def update_claim_status(request, id):
@@ -176,11 +175,17 @@ def update_claim_status(request, id):
 
         if action == 'approve':
 
-            claim.status = 'APPROVED'
-            claim.save(update_fields=['status'])
+            already_approved = Claim.objects.filter(
+                item=item,
+                status='APPROVED'
+            ).exclude(id=claim.id).exists()
 
-            item.status = 'CLAIM_PENDING'
-            item.save(update_fields=['status'])
+            if not already_approved:
+                claim.status = 'APPROVED'
+                claim.save(update_fields=['status'])
+
+                item.status = 'CLAIM_PENDING'
+                item.save(update_fields=['status'])
 
         elif action == 'reject':
 
@@ -197,7 +202,6 @@ def update_claim_status(request, id):
                 item.save(update_fields=['status'])
 
     return redirect('claim_requests', id=item.id)
-
 
 # Confirm Item Return
 @login_required
