@@ -1,9 +1,35 @@
 
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+from django.db import transaction
+from django.db.models import Q
+from django.core.paginator import Paginator
 
 from .models import Item, Claim, Feedback
 from .forms import ItemForm, ClaimForm
+
+
+# Automatically maintain item status according to its claims
+def sync_item_status(item):
+
+    # Do not change completed or manually closed items
+    if item.status in ['RETURNED', 'RECEIVED', 'CLOSED']:
+        return
+
+    active_claims = Claim.objects.filter(
+        item=item,
+        status__in=['PENDING', 'APPROVED']
+    ).exists()
+
+    if active_claims:
+        new_status = 'CLAIM_PENDING'
+    else:
+        new_status = 'ACTIVE'
+
+    if item.status != new_status:
+        item.status = new_status
+        item.save(update_fields=['status', 'updated_at'])
 
 
 # Create Lost or Found Item
@@ -16,7 +42,13 @@ def create_item(request):
         if form.is_valid():
             item = form.save(commit=False)
             item.user = request.user
+            item.status = 'ACTIVE'
             item.save()
+
+            messages.success(
+                request,
+                'Item reported successfully!'
+            )
 
             return redirect('item_list')
 
@@ -30,30 +62,61 @@ def create_item(request):
     )
 
 
-# Display Lost and Found Items
+# Display Lost or Found Items with Search, Filters and Pagination
 @login_required
 def item_list(request):
 
     items = Item.objects.all().order_by('-created_at')
 
-    search_query = request.GET.get('search', '')
+    # Search by item name, description and location
+    search_query = request.GET.get('search', '').strip()
+
     if search_query:
-        items = items.filter(item_name__icontains=search_query)
+        items = items.filter(
+            Q(item_name__icontains=search_query) |
+            Q(description__icontains=search_query) |
+            Q(location__icontains=search_query)
+        )
 
+    # Filter by Lost or Found
     selected_type = request.GET.get('item_type', '')
-    if selected_type:
-        items = items.filter(item_type=selected_type)
 
+    if selected_type in ['LOST', 'FOUND']:
+        items = items.filter(item_type=selected_type)
+    else:
+        selected_type = ''
+
+    # Filter by category
     selected_category = request.GET.get('category', '')
-    if selected_category:
+
+    valid_categories = [
+        value for value, label in Item.CATEGORIES
+    ]
+
+    if selected_category in valid_categories:
         items = items.filter(category=selected_category)
+    else:
+        selected_category = ''
+
+    # Pagination: 6 items per page
+    paginator = Paginator(items, 6)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+
+    # Preserve search and filters when changing pages
+    query_params = request.GET.copy()
+    query_params.pop('page', None)
+    query_string = query_params.urlencode()
 
     context = {
-        'items': items,
+        'items': page_obj.object_list,
+        'page_obj': page_obj,
         'search_query': search_query,
         'selected_type': selected_type,
         'selected_category': selected_category,
         'categories': Item.CATEGORIES,
+        'query_string': query_string,
+        'total_items': paginator.count,
     }
 
     return render(
@@ -117,10 +180,15 @@ def submit_claim(request, id):
             claim.item = item
             claim.claimant = request.user
             claim.lost_item = None
+            claim.status = 'PENDING'
             claim.save()
 
-            item.status = 'CLAIM_PENDING'
-            item.save(update_fields=['status'])
+            sync_item_status(item)
+
+            messages.success(
+                request,
+                'Your claim has been submitted successfully!'
+            )
 
             return redirect('item_detail', id=item.id)
 
@@ -144,6 +212,10 @@ def claim_requests(request, id):
     item = get_object_or_404(Item, id=id)
 
     if item.user != request.user:
+        messages.error(
+            request,
+            'You are not allowed to view these claim requests.'
+        )
         return redirect('item_detail', id=item.id)
 
     claims = Claim.objects.filter(
@@ -159,92 +231,194 @@ def claim_requests(request, id):
         }
     )
 
+
 # Approve or Reject Claim Request
 @login_required
 def update_claim_status(request, id):
 
-    claim = get_object_or_404(Claim, id=id)
-    item = claim.item
+    if request.method != 'POST':
+        return redirect('item_list')
 
-    if item.user != request.user:
-        return redirect('item_detail', id=item.id)
+    with transaction.atomic():
 
-    if request.method == 'POST' and claim.status == 'PENDING':
+        claim = get_object_or_404(
+            Claim.objects.select_for_update(),
+            id=id
+        )
+
+        item = get_object_or_404(
+            Item.objects.select_for_update(),
+            id=claim.item_id
+        )
+
+        # Only item owner can approve or reject
+        if item.user != request.user:
+            messages.error(
+                request,
+                'You are not allowed to update this claim.'
+            )
+            return redirect('item_detail', id=item.id)
+
+        # Only pending claims can be updated
+        if claim.status != 'PENDING':
+            messages.error(
+                request,
+                'This claim has already been processed.'
+            )
+            return redirect('claim_requests', id=item.id)
+
+        # Do not process claims for completed or closed items
+        if item.status in ['RETURNED', 'RECEIVED', 'CLOSED']:
+            messages.error(
+                request,
+                'Claims cannot be updated because this item is already completed or closed.'
+            )
+            return redirect('claim_requests', id=item.id)
 
         action = request.POST.get('action')
 
         if action == 'approve':
 
+            # Check whether another claim is already approved
             already_approved = Claim.objects.filter(
                 item=item,
                 status='APPROVED'
             ).exclude(id=claim.id).exists()
 
-            if not already_approved:
+            if already_approved:
+                messages.error(
+                    request,
+                    'Another claim for this item is already approved.'
+                )
+
+            else:
                 claim.status = 'APPROVED'
                 claim.save(update_fields=['status'])
 
-                item.status = 'CLAIM_PENDING'
-                item.save(update_fields=['status'])
+                sync_item_status(item)
+
+                messages.success(
+                    request,
+                    'Claim approved successfully!'
+                )
 
         elif action == 'reject':
 
             claim.status = 'REJECTED'
             claim.save(update_fields=['status'])
 
-            active_claims = Claim.objects.filter(
-                item=item,
-                status__in=['PENDING', 'APPROVED']
-            ).exists()
+            sync_item_status(item)
 
-            if not active_claims:
-                item.status = 'ACTIVE'
-                item.save(update_fields=['status'])
+            messages.success(
+                request,
+                'Claim rejected successfully!'
+            )
+
+        else:
+            messages.error(
+                request,
+                'Invalid claim action.'
+            )
 
     return redirect('claim_requests', id=item.id)
+
 
 # Confirm Item Return
 @login_required
 def confirm_return(request, id):
 
-    claim = get_object_or_404(
-        Claim,
-        id=id,
-        status='APPROVED'
-    )
-
-    item = claim.item
-
     if request.method != 'POST':
-        return redirect('item_detail', id=item.id)
+        return redirect('item_list')
 
-    if request.user == claim.claimant:
+    with transaction.atomic():
 
-        claim.claimant_confirmed = True
+        claim = get_object_or_404(
+            Claim.objects.select_for_update(),
+            id=id,
+            status='APPROVED'
+        )
 
-    elif request.user == item.user:
+        item = get_object_or_404(
+            Item.objects.select_for_update(),
+            id=claim.item_id
+        )
 
-        claim.finder_confirmed = True
+        # Do not allow confirmation for completed or closed items
+        if item.status in ['RETURNED', 'RECEIVED', 'CLOSED']:
+            messages.info(
+                request,
+                'This item return has already been completed or closed.'
+            )
+            return redirect('item_detail', id=item.id)
 
-    else:
-        return redirect('item_detail', id=item.id)
+        # Only claimant or finder can confirm the return
+        if request.user == claim.claimant:
 
-    claim.save()
+            if claim.claimant_confirmed:
+                messages.info(
+                    request,
+                    'You have already confirmed the return.'
+                )
+                return redirect('item_detail', id=item.id)
 
-    if claim.claimant_confirmed and claim.finder_confirmed:
+            claim.claimant_confirmed = True
 
-        item.status = 'RETURNED'
-        item.save(update_fields=['status'])
+        elif request.user == item.user:
 
-        lost_item = claim.lost_item
+            if claim.finder_confirmed:
+                messages.info(
+                    request,
+                    'You have already confirmed the return.'
+                )
+                return redirect('item_detail', id=item.id)
 
-        if (
-            lost_item
-            and lost_item.user == claim.claimant
-            and lost_item.item_type == 'LOST'
-        ):
-            lost_item.status = 'RECEIVED'
-            lost_item.save(update_fields=['status'])
+            claim.finder_confirmed = True
+
+        else:
+            messages.error(
+                request,
+                'You are not authorized to confirm this return.'
+            )
+            return redirect('item_detail', id=item.id)
+
+        claim.save(
+            update_fields=[
+                'claimant_confirmed',
+                'finder_confirmed'
+            ]
+        )
+
+        # Complete return only after both confirmations
+        if claim.claimant_confirmed and claim.finder_confirmed:
+
+            item.status = 'RETURNED'
+            item.save(
+                update_fields=['status', 'updated_at']
+            )
+
+            # Update related lost item as received
+            lost_item = claim.lost_item
+
+            if (
+                lost_item
+                and lost_item.user == claim.claimant
+                and lost_item.item_type == 'LOST'
+            ):
+                lost_item.status = 'RECEIVED'
+                lost_item.save(
+                    update_fields=['status', 'updated_at']
+                )
+
+            messages.success(
+                request,
+                'Item return has been successfully confirmed by both users!'
+            )
+
+        else:
+            messages.success(
+                request,
+                'Your return confirmation has been recorded.'
+            )
 
     return redirect('item_detail', id=item.id)
 
@@ -255,10 +429,33 @@ def edit_item(request, id):
 
     item = get_object_or_404(Item, id=id)
 
+    # Only item owner can edit
     if item.user != request.user:
+        messages.error(
+            request,
+            'You are not allowed to edit this item.'
+        )
         return redirect('item_list')
 
-    if item.status in ['RETURNED', 'RECEIVED']:
+    # Do not allow editing completed items
+    if item.status in ['RETURNED', 'RECEIVED', 'CLOSED']:
+        messages.error(
+            request,
+            'This item cannot be edited because its return process is completed or it is closed.'
+        )
+        return redirect('item_detail', id=item.id)
+
+    # Check pending or approved claims
+    active_claim = Claim.objects.filter(
+        item=item,
+        status__in=['PENDING', 'APPROVED']
+    ).exists()
+
+    if active_claim:
+        messages.error(
+            request,
+            'This item cannot be edited while a claim is pending or approved.'
+        )
         return redirect('item_detail', id=item.id)
 
     if request.method == 'POST':
@@ -271,6 +468,12 @@ def edit_item(request, id):
 
         if form.is_valid():
             form.save()
+
+            messages.success(
+                request,
+                'Item updated successfully!'
+            )
+
             return redirect('item_detail', id=item.id)
 
     else:
@@ -292,11 +495,38 @@ def delete_item(request, id):
 
     item = get_object_or_404(Item, id=id)
 
+    # Only item owner can delete the item
     if item.user != request.user:
+        messages.error(
+            request,
+            'You are not allowed to delete this item.'
+        )
         return redirect('item_list')
 
+    # Delete only through POST request
     if request.method == 'POST':
+
+        # Protect items with pending or approved claims
+        active_claim = Claim.objects.filter(
+            item=item,
+            status__in=['PENDING', 'APPROVED']
+        ).exists()
+
+        if active_claim:
+            messages.error(
+                request,
+                'This item cannot be deleted because it has a pending or approved claim.'
+            )
+
+            return redirect('item_detail', id=item.id)
+
         item.delete()
+
+        messages.success(
+            request,
+            'Item has been deleted successfully.'
+        )
+
         return redirect('item_list')
 
     return render(
@@ -336,7 +566,9 @@ def submit_feedback(request):
         return render(
             request,
             'item_pages/submit_feedback.html',
-            {'success': 'Your feedback has been submitted successfully!'}
+            {
+                'success': 'Your feedback has been submitted successfully!'
+            }
         )
 
     return render(

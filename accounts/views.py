@@ -11,11 +11,12 @@ from django.core.mail import send_mail
 from .models import StudentProfile
 
 
+# Landing Page
 def landing(request):
     return render(request, 'landing.html')
 
 
-
+# Student Signup
 def signup(request):
 
     if request.user.is_authenticated:
@@ -35,60 +36,36 @@ def signup(request):
         confirm_password = request.POST.get('confirm_password', '')
 
         full_name = f"{first_name} {last_name}".strip()
-
-        # Generate username automatically using roll number
         username = roll_number
 
         if not all([
             first_name, last_name, email, roll_number,
             department, semester, password, confirm_password
         ]):
-            messages.error(
-                request,
-                'Please fill in all required fields.'
-            )
+            messages.error(request, 'Please fill in all required fields.')
 
         elif password != confirm_password:
             messages.error(request, 'Passwords do not match.')
 
         elif len(password) < 8:
-            messages.error(
-                request,
-                'Password must contain at least 8 characters.'
-            )
+            messages.error(request, 'Password must contain at least 8 characters.')
 
         elif User.objects.filter(username=username).exists():
-            messages.error(
-                request,
-                'This roll number is already being used.'
-            )
+            messages.error(request, 'This roll number is already being used.')
 
-        elif User.objects.filter(email=email).exists():
+        elif User.objects.filter(email__iexact=email).exists():
             messages.error(request, 'Email already exists.')
 
-        elif StudentProfile.objects.filter(
-            roll_number=roll_number
-        ).exists():
-            messages.error(
-                request,
-                'Roll number already registered.'
-            )
+        elif StudentProfile.objects.filter(roll_number=roll_number).exists():
+            messages.error(request, 'Roll number already registered.')
 
-        elif department not in dict(
-            StudentProfile.DEPARTMENT_CHOICES
-        ):
-            messages.error(
-                request,
-                'Please select a valid department.'
-            )
+        elif department not in dict(StudentProfile.DEPARTMENT_CHOICES):
+            messages.error(request, 'Please select a valid department.')
 
         elif not semester.isdigit() or int(semester) not in dict(
             StudentProfile.SEMESTER_CHOICES
         ):
-            messages.error(
-                request,
-                'Please select a valid semester.'
-            )
+            messages.error(request, 'Please select a valid semester.')
 
         else:
             try:
@@ -112,7 +89,6 @@ def signup(request):
                         semester=int(semester)
                     )
 
-                # Send welcome email after account creation
                 try:
                     send_mail(
                         subject='Welcome to UNIFOUND!',
@@ -122,7 +98,7 @@ Welcome to UNIFOUND!
 
 Your student account has been successfully created.
 
-You can now log in using your roll number and password.
+You can now log in using your email and password.
 
 Thank you,
 UNIFOUND Team
@@ -139,10 +115,9 @@ UNIFOUND Team
 
                 except Exception as e:
                     print('SIGNUP EMAIL ERROR:', e)
-
                     messages.warning(
                         request,
-                        'Account created successfully, but welcome email could not be sent. Please check your email settings.'
+                        'Account created successfully, but welcome email could not be sent.'
                     )
 
                 return redirect('login')
@@ -156,15 +131,13 @@ UNIFOUND Team
     return render(request, 'signup.html')
 
 
-
-
+# Student and Admin Login
 def login(request):
-    if request.user.is_authenticated:
-        if request.user.is_staff:
-            return redirect('dashboard')
-        return redirect('item_list')
 
+    # Do not redirect automatically on GET.
+    # Always show the login page.
     if request.method == 'POST':
+
         email = request.POST.get('email', '').strip()
         password = request.POST.get('password', '')
 
@@ -191,13 +164,20 @@ def login(request):
 
     return render(request, 'login.html')
 
+
+# Logout
 def logout(request):
 
-    if request.method == 'POST':
-        auth_logout(request)
-        messages.success(request, 'You have been logged out.')
-        return redirect('landing')
+    auth_logout(request)
+
+    messages.success(
+        request,
+        'You have been logged out.'
+    )
 
     return redirect('landing')
+
+
+# Admin Login Page
 def admin_login(request):
     return render(request, 'admin_login.html')
