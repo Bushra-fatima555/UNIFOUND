@@ -7,6 +7,10 @@ from .models import Item, Claim
 
 
 class ItemForm(forms.ModelForm):
+    item_name = forms.CharField(
+    max_length=200,
+    strip=True
+)
 
     class Meta:
         model = Item

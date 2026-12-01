@@ -1,4 +1,4 @@
-
+from .forms import ItemForm
 from django.test import TestCase
 from django.contrib.auth import get_user_model
 from datetime import date
@@ -28,6 +28,18 @@ class ItemModelTest(TestCase):
 
     def test_item_creation(self):
         self.assertEqual(self.item.item_name, "Laptop")
+    def test_item_name_with_only_spaces_is_invalid(self):
+        form = ItemForm(data={
+        'item_name': '     ',
+        'item_type': 'LOST',
+        'category': 'Electronics',
+        'description': 'Black laptop',
+        'date': date.today().isoformat(),
+        'location': 'LCWU Library',
+    })
+
+        self.assertFalse(form.is_valid())
+        self.assertIn('item_name', form.errors)    
 
     def test_item_default_status(self):
         self.assertEqual(self.item.status, "ACTIVE")
