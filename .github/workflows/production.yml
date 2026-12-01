@@ -1,0 +1,47 @@
+name: UNIFOUND Production CI/CD
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  production-checks:
+    name: Production CI Checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Check Python Syntax
+        run: python -m compileall -q .
+
+      - name: Django System Check
+        env:
+          DJANGO_SECRET_KEY: test-secret-key
+        run: python manage.py check
+
+      - name: Check Database Migrations
+        env:
+          DJANGO_SECRET_KEY: test-secret-key
+        run: python manage.py makemigrations --check --dry-run
+
+      - name: Run Automated Tests
+        env:
+          DJANGO_SECRET_KEY: test-secret-key
+        run: python manage.py test
