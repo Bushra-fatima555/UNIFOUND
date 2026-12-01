@@ -42,30 +42,61 @@ def signup(request):
             first_name, last_name, email, roll_number,
             department, semester, password, confirm_password
         ]):
-            messages.error(request, 'Please fill in all required fields.')
+            messages.error(
+                request,
+                'Please fill in all required fields.'
+            )
 
         elif password != confirm_password:
-            messages.error(request, 'Passwords do not match.')
+            messages.error(
+                request,
+                'Passwords do not match.'
+            )
 
         elif len(password) < 8:
-            messages.error(request, 'Password must contain at least 8 characters.')
+            messages.error(
+                request,
+                'Password must contain at least 8 characters.'
+            )
 
         elif User.objects.filter(username=username).exists():
-            messages.error(request, 'This roll number is already being used.')
+            messages.error(
+                request,
+                'This roll number is already being used.'
+            )
 
         elif User.objects.filter(email__iexact=email).exists():
-            messages.error(request, 'Email already exists.')
+            messages.error(
+                request,
+                'Email already exists.'
+            )
 
-        elif StudentProfile.objects.filter(roll_number=roll_number).exists():
-            messages.error(request, 'Roll number already registered.')
+        elif StudentProfile.objects.filter(
+            roll_number=roll_number
+        ).exists():
+            messages.error(
+                request,
+                'Roll number already registered.'
+            )
 
-        elif department not in dict(StudentProfile.DEPARTMENT_CHOICES):
-            messages.error(request, 'Please select a valid department.')
-
-        elif not semester.isdigit() or int(semester) not in dict(
-            StudentProfile.SEMESTER_CHOICES
+        elif department not in dict(
+            StudentProfile.DEPARTMENT_CHOICES
         ):
-            messages.error(request, 'Please select a valid semester.')
+            messages.error(
+                request,
+                'Please select a valid department.'
+            )
+
+        elif (
+            not semester.isdigit()
+            or int(semester) not in dict(
+                StudentProfile.SEMESTER_CHOICES
+            )
+        ):
+            messages.error(
+                request,
+                'Please select a valid semester.'
+            )
 
         else:
             try:
@@ -115,6 +146,7 @@ UNIFOUND Team
 
                 except Exception as e:
                     print('SIGNUP EMAIL ERROR:', e)
+
                     messages.warning(
                         request,
                         'Account created successfully, but welcome email could not be sent.'
@@ -134,8 +166,6 @@ UNIFOUND Team
 # Student and Admin Login
 def login(request):
 
-    # Do not redirect automatically on GET.
-    # Always show the login page.
     if request.method == 'POST':
 
         email = request.POST.get('email', '').strip()
@@ -146,6 +176,7 @@ def login(request):
         ).first()
 
         if user_record:
+
             user = authenticate(
                 request,
                 username=user_record.username,
@@ -153,6 +184,7 @@ def login(request):
             )
 
             if user is not None:
+
                 auth_login(request, user)
 
                 if user.is_staff:
@@ -160,20 +192,27 @@ def login(request):
 
                 return redirect('item_list')
 
-        messages.error(request, 'Invalid email or password.')
+        messages.error(
+            request,
+            'Invalid email or password.'
+        )
 
     return render(request, 'login.html')
 
 
 # Logout
+# GET: Redirect to landing without logging out.
+# POST: Log out the authenticated user and redirect.
 def logout(request):
 
-    auth_logout(request)
+    if request.method == 'POST':
 
-    messages.success(
-        request,
-        'You have been logged out.'
-    )
+        auth_logout(request)
+
+        messages.success(
+            request,
+            'You have been logged out.'
+        )
 
     return redirect('landing')
 
