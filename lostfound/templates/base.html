@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}UNIFOUND{% endblock %}</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #F3E9DC;
+            color: #351C2B;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #351C2B;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #F3E9DC;
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: #B76E79;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        .nav-links a {
+            color: #F3E9DC;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #B76E79;
+        }
+
+        .page-content {
+            width: 90%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 14px;
+            }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="{% url 'item_list' %}" class="logo">
+            UNI<span>FOUND</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="{% url 'item_list' %}">All Items</a>
+            <a href="{% url 'lost_item_list' %}">Lost Items</a>
+            <a href="{% url 'found_item_list' %}">Found Items</a>
+            <a href="{% url 'claims_list' %}">Claims</a>
+            <a href="{% url 'create_item' %}">Report Item</a>
+            <a href="{% url 'submit_feedback' %}">Feedback</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

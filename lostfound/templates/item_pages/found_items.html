@@ -1,0 +1,355 @@
+
+{% extends 'base.html' %}
+
+{% block title %}UNIFOUND | Found Items{% endblock %}
+
+{% block extra_css %}
+<style>
+    .container {
+        width: 86%;
+        max-width: 1250px;
+        margin: 45px auto;
+    }
+
+    .page-heading { text-align: center; margin-bottom: 32px; }
+    .page-heading h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 38px;
+        color: #351C2B;
+        margin-bottom: 10px;
+    }
+    .page-heading p { color: #70404F; font-size: 15px; }
+
+    .top-actions {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 30px;
+    }
+
+    .create-btn {
+        background: #351C2B;
+        color: #F3E9DC;
+        padding: 12px 25px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+    .create-btn:hover { background: #70404F; color: white; }
+
+    .filter-box {
+        background: #fffaf5;
+        padding: 24px;
+        border-radius: 14px;
+        box-shadow: 0 5px 20px rgba(53,28,43,.08);
+        margin-bottom: 30px;
+    }
+
+    .filter-form {
+        display: grid;
+        grid-template-columns: 2fr 1fr auto;
+        gap: 13px;
+    }
+
+    .filter-form input, .filter-form select {
+        width: 100%;
+        padding: 13px 14px;
+        border: 1px solid #ddc9c5;
+        border-radius: 8px;
+        background: white;
+        color: #351C2B;
+        font-family: inherit;
+    }
+
+    .search-btn {
+        border: none;
+        background: #351C2B;
+        color: #F3E9DC;
+        padding: 13px 22px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    .search-btn:hover { background: #70404F; }
+
+    .results-info {
+        display: flex;
+        justify-content: space-between;
+        margin: 25px 0 18px;
+        color: #70404F;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .results-info strong { color: #351C2B; }
+
+    .items-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 25px;
+    }
+
+    .item-card {
+        background: #fffaf5;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(53,28,43,.08);
+        transition: .3s;
+        display: flex;
+        flex-direction: column;
+    }
+    .item-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(53,28,43,.14);
+    }
+
+    .item-image, .image-placeholder {
+        width: 100%;
+        height: 210px;
+        object-fit: cover;
+        display: block;
+        background: #eadbd2;
+    }
+    .image-placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #70404F;
+        font-size: 48px;
+    }
+
+    .item-content {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .item-tags {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 13px;
+    }
+    .tag {
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+    .found-tag { background: #e8e0ed; color: #62466d; }
+    .category-tag { background: #eee5d9; color: #70404F; }
+
+    .item-content h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 21px;
+        margin-bottom: 10px;
+        color: #351C2B;
+        overflow-wrap: anywhere;
+    }
+
+    .item-description {
+        color: #806d73;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 14px;
+    }
+
+    .item-meta {
+        color: #70404F;
+        font-size: 13px;
+        line-height: 1.9;
+        margin-bottom: 15px;
+    }
+    .item-meta strong { color: #351C2B; }
+
+    .card-actions { display: flex; gap: 10px; margin-top: auto; }
+    .card-btn {
+        flex: 1;
+        text-align: center;
+        text-decoration: none;
+        padding: 10px 12px;
+        border-radius: 7px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+    .details-btn { background: #351C2B; color: #F3E9DC; }
+    .details-btn:hover { background: #70404F; color: white; }
+    .claim-btn { background: #B76E79; color: white; }
+    .claim-btn:hover { background: #995663; color: white; }
+
+    .empty-state {
+        background: #fffaf5;
+        padding: 55px 20px;
+        border-radius: 14px;
+        text-align: center;
+    }
+    .empty-icon { font-size: 48px; margin-bottom: 15px; }
+    .empty-state h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+    .empty-state p { color: #806d73; }
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        gap: 9px;
+        margin: 38px 0 15px;
+        flex-wrap: wrap;
+    }
+    .pagination a, .pagination .current-page {
+        padding: 10px 15px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+    }
+    .pagination a {
+        background: #fffaf5;
+        color: #351C2B;
+        border: 1px solid #ddc9c5;
+    }
+    .pagination a:hover, .pagination .current-page {
+        background: #351C2B;
+        color: #F3E9DC;
+    }
+    .pagination-info {
+        text-align: center;
+        color: #806d73;
+        font-size: 12px;
+    }
+
+    @media (max-width: 950px) {
+        .items-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+        .container { width: 92%; }
+        .page-heading h1 { font-size: 30px; }
+        .items-grid, .filter-form { grid-template-columns: 1fr; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <section class="page-heading">
+        <h1>Found Items</h1>
+        <p>Browse items found by students and help return them to their owners.</p>
+    </section>
+
+    <div class="top-actions">
+        <a href="{% url 'create_item' %}" class="create-btn">
+            + Report Found Item
+        </a>
+    </div>
+
+    <section class="filter-box">
+        <form method="GET" class="filter-form">
+            <input type="text" name="search"
+                   value="{{ search_query }}"
+                   placeholder="Search found items by name, description or location...">
+
+            <select name="category">
+                <option value="">All Categories</option>
+                {% for value, label in categories %}
+                    <option value="{{ value }}"
+                        {% if selected_category == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit" class="search-btn">Search</button>
+        </form>
+    </section>
+
+    <div class="results-info">
+        <p>Showing <strong>{{ items|length }}</strong> items on this page</p>
+        <p>Total Found Items: <strong>{{ total_items }}</strong></p>
+    </div>
+
+    {% if items %}
+        <section class="items-grid">
+            {% for item in items %}
+                <article class="item-card">
+
+                    {% if item.image %}
+                        <img src="{{ item.image.url }}"
+                             alt="{{ item.item_name }}"
+                             class="item-image" loading="lazy">
+                    {% else %}
+                        <div class="image-placeholder">📦</div>
+                    {% endif %}
+
+                    <div class="item-content">
+                        <div class="item-tags">
+                            <span class="tag found-tag">Found</span>
+                            <span class="tag category-tag">
+                                {{ item.get_category_display }}
+                            </span>
+                        </div>
+
+                        <h3>{{ item.item_name }}</h3>
+
+                        <p class="item-description">
+                            {{ item.description|truncatewords:18 }}
+                        </p>
+
+                        <div class="item-meta">
+                            <p><strong>Location:</strong> {{ item.location }}</p>
+                            <p><strong>Date:</strong> {{ item.date|date:"d M Y" }}</p>
+                            <p><strong>Status:</strong> {{ item.get_status_display }}</p>
+                        </div>
+
+                        <div class="card-actions">
+                            <a href="{% url 'item_detail' item.id %}"
+                               class="card-btn details-btn">View Details</a>
+
+                            {% if item.status == 'ACTIVE' and item.user != request.user %}
+                                <a href="{% url 'submit_claim' item.id %}"
+                                   class="card-btn claim-btn">Claim Item</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        </section>
+
+        {% if page_obj.paginator.num_pages > 1 %}
+            <nav class="pagination">
+                {% if page_obj.has_previous %}
+                    <a href="?{% if query_string %}{{ query_string }}&{% endif %}page=1">First</a>
+                    <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.previous_page_number }}">Previous</a>
+                {% endif %}
+
+                {% for number in page_obj.paginator.page_range %}
+                    {% if number == page_obj.number %}
+                        <span class="current-page">{{ number }}</span>
+                    {% elif number >= page_obj.number|add:'-2' and number <= page_obj.number|add:'2' %}
+                        <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ number }}">{{ number }}</a>
+                    {% endif %}
+                {% endfor %}
+
+                {% if page_obj.has_next %}
+                    <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.next_page_number }}">Next</a>
+                    <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.paginator.num_pages }}">Last</a>
+                {% endif %}
+            </nav>
+
+            <p class="pagination-info">
+                Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+            </p>
+        {% endif %}
+
+    {% else %}
+        <section class="empty-state">
+            <div class="empty-icon">🔍</div>
+            <h3>No Found Items</h3>
+            <p>No items match your search or selected category.</p>
+        </section>
+    {% endif %}
+
+</div>
+{% endblock %}

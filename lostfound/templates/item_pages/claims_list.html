@@ -1,0 +1,412 @@
+
+{% extends 'base.html' %}
+
+{% block title %}UNIFOUND | Claims Management{% endblock %}
+
+{% block extra_css %}
+<style>
+    .claims-container {
+        width: 86%;
+        max-width: 1250px;
+        margin: 45px auto;
+    }
+
+    .claims-heading {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .claims-heading h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 38px;
+        color: #351C2B;
+        margin-bottom: 10px;
+    }
+
+    .claims-heading p {
+        color: #70404F;
+        font-size: 15px;
+    }
+
+    .claims-summary {
+        background: #fffaf5;
+        padding: 20px 25px;
+        border-radius: 14px;
+        box-shadow: 0 5px 20px rgba(53,28,43,.08);
+        margin-bottom: 25px;
+        color: #70404F;
+    }
+
+    .claims-summary strong {
+        color: #351C2B;
+        font-size: 20px;
+    }
+
+    .filter-box {
+        background: #fffaf5;
+        padding: 20px;
+        border-radius: 14px;
+        margin-bottom: 30px;
+        box-shadow: 0 5px 20px rgba(53,28,43,.08);
+    }
+
+    .filter-box select {
+        width: 100%;
+        max-width: 300px;
+        padding: 12px;
+        border: 1px solid #ddc9c5;
+        border-radius: 8px;
+        color: #351C2B;
+        background: white;
+        font-family: inherit;
+    }
+
+    .claims-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 25px;
+    }
+
+    .claim-card {
+        background: #fffaf5;
+        border-radius: 14px;
+        padding: 22px;
+        box-shadow: 0 5px 20px rgba(53,28,43,.08);
+        display: flex;
+        flex-direction: column;
+        transition: .3s;
+        overflow-wrap: anywhere;
+    }
+
+    .claim-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(53,28,43,.14);
+    }
+
+    .claim-card h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 21px;
+        color: #351C2B;
+        margin-bottom: 14px;
+    }
+
+    .claim-card h3 a {
+        color: #351C2B;
+        text-decoration: none;
+    }
+
+    .claim-card h3 a:hover {
+        color: #B76E79;
+    }
+
+    .claim-status {
+        display: inline-block;
+        width: fit-content;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+    }
+
+    .pending {
+        background: #f7e8c8;
+        color: #795719;
+    }
+
+    .approved {
+        background: #dcebdd;
+        color: #315f38;
+    }
+
+    .rejected {
+        background: #f4dfe1;
+        color: #873d4b;
+    }
+
+    .claim-details {
+        color: #70404F;
+        font-size: 13px;
+        line-height: 1.9;
+        margin-bottom: 15px;
+    }
+
+    .claim-details strong {
+        color: #351C2B;
+    }
+
+    .claim-message {
+        background: #f5ece6;
+        border-left: 3px solid #B76E79;
+        padding: 13px;
+        border-radius: 6px;
+        color: #70404F;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 16px;
+    }
+
+    .confirmation-box {
+        background: #f5ece6;
+        border-radius: 8px;
+        padding: 13px;
+        margin-bottom: 16px;
+        color: #70404F;
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
+    .confirmation-box strong {
+        color: #351C2B;
+    }
+
+    .claim-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: auto;
+    }
+
+    .claim-actions form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .action-btn {
+        border: none;
+        padding: 10px 13px;
+        border-radius: 7px;
+        color: white;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    .approve-btn { background: #527b58; }
+    .reject-btn { background: #a34e59; }
+    .confirm-btn { background: #351C2B; }
+
+    .action-btn:hover {
+        opacity: .85;
+    }
+
+    .no-action {
+        color: #806d73;
+        font-size: 12px;
+        font-style: italic;
+    }
+
+    .empty-state {
+        background: #fffaf5;
+        padding: 55px 20px;
+        border-radius: 14px;
+        text-align: center;
+        grid-column: 1 / -1;
+    }
+
+    .empty-state .empty-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+    }
+
+    .empty-state h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 24px;
+        margin-bottom: 10px;
+        color: #351C2B;
+    }
+
+    .empty-state p {
+        color: #806d73;
+    }
+
+    @media(max-width: 950px) {
+        .claims-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media(max-width: 600px) {
+        .claims-container {
+            width: 92%;
+        }
+
+        .claims-heading h1 {
+            font-size: 30px;
+        }
+
+        .claims-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="claims-container">
+
+    <section class="claims-heading">
+        <h1>Claims Management</h1>
+        <p>Manage your submitted claims and requests for your found items.</p>
+    </section>
+
+    <div class="claims-summary">
+        Total Claims: <strong>{{ total_claims }}</strong>
+    </div>
+
+    <section class="filter-box">
+        <form method="GET">
+            <select name="status" onchange="this.form.submit()">
+                <option value="">All Claims</option>
+
+                <option value="PENDING"
+                    {% if status_filter == 'PENDING' %}selected{% endif %}>
+                    Pending
+                </option>
+
+                <option value="APPROVED"
+                    {% if status_filter == 'APPROVED' %}selected{% endif %}>
+                    Approved
+                </option>
+
+                <option value="REJECTED"
+                    {% if status_filter == 'REJECTED' %}selected{% endif %}>
+                    Rejected
+                </option>
+            </select>
+        </form>
+    </section>
+
+    <section class="claims-grid">
+
+        {% for claim in claims %}
+
+        <article class="claim-card">
+
+            <h3>
+                <a href="{% url 'item_detail' claim.item.id %}">
+                    {{ claim.item.item_name }}
+                </a>
+            </h3>
+
+            {% if claim.status == 'PENDING' %}
+                <span class="claim-status pending">Pending</span>
+            {% elif claim.status == 'APPROVED' %}
+                <span class="claim-status approved">Approved</span>
+            {% else %}
+                <span class="claim-status rejected">Rejected</span>
+            {% endif %}
+
+            <div class="claim-details">
+                <p><strong>Claimant:</strong> {{ claim.claimant.username }}</p>
+                <p><strong>Finder:</strong> {{ claim.item.user.username }}</p>
+                <p><strong>Item Location:</strong> {{ claim.item.location }}</p>
+                <p><strong>Item Date:</strong> {{ claim.item.date|date:"d M Y" }}</p>
+            </div>
+
+            <div class="claim-message">
+                <strong>Claim Message:</strong><br>
+                {{ claim.claim_message|default:"No message provided." }}
+            </div>
+
+            {% if claim.status == 'APPROVED' %}
+                <div class="confirmation-box">
+                    <strong>Return Confirmation</strong>
+
+                    <p>
+                        Claimant:
+                        {% if claim.claimant_confirmed %}
+                            <span>Confirmed ✓</span>
+                        {% else %}
+                            <span>Waiting</span>
+                        {% endif %}
+                    </p>
+
+                    <p>
+                        Finder:
+                        {% if claim.finder_confirmed %}
+                            <span>Confirmed ✓</span>
+                        {% else %}
+                            <span>Waiting</span>
+                        {% endif %}
+                    </p>
+                </div>
+            {% endif %}
+
+            <div class="claim-actions">
+
+                {% if claim.status == 'PENDING' and claim.item.user == request.user %}
+
+                    <form method="POST"
+                          action="{% url 'update_claim_status' claim.id %}">
+                        {% csrf_token %}
+
+                        <button name="action" value="approve"
+                                type="submit" class="action-btn approve-btn">
+                            Approve
+                        </button>
+
+                        <button name="action" value="reject"
+                                type="submit" class="action-btn reject-btn">
+                            Reject
+                        </button>
+                    </form>
+
+                {% endif %}
+
+                {% if claim.status == 'APPROVED' %}
+
+                    {% if claim.claimant == request.user and not claim.claimant_confirmed %}
+
+                        <form method="POST"
+                              action="{% url 'confirm_return' claim.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="action-btn confirm-btn">
+                                Confirm Received
+                            </button>
+                        </form>
+
+                    {% elif claim.item.user == request.user and not claim.finder_confirmed %}
+
+                        <form method="POST"
+                              action="{% url 'confirm_return' claim.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="action-btn confirm-btn">
+                                Confirm Returned
+                            </button>
+                        </form>
+
+                    {% endif %}
+
+                {% endif %}
+
+                {% if claim.status == 'REJECTED' %}
+                    <p class="no-action">This claim has been rejected.</p>
+                {% elif claim.status == 'APPROVED' and claim.claimant_confirmed and claim.finder_confirmed %}
+                    <p class="no-action">Both parties confirmed the return.</p>
+                {% endif %}
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <div class="empty-state">
+            <div class="empty-icon">📋</div>
+            <h3>No Claims Found</h3>
+            <p>No claims are available for the selected status.</p>
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+</div>
+
+{% endblock %}

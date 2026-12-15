@@ -478,17 +478,29 @@
 
 <body>
 
-    <!-- Navigation -->
+    <!-- Updated Navigation -->
     <nav class="navbar">
+
         <a href="{% url 'item_list' %}" class="logo">
             UNI<span>FOUND</span>
         </a>
 
         <div class="nav-links">
-            <a href="{% url 'item_list' %}">Lost & Found</a>
+
+            <a href="{% url 'item_list' %}">All Items</a>
+
+            <a href="{% url 'lost_item_list' %}">Lost Items</a>
+
+            <a href="{% url 'found_item_list' %}">Found Items</a>
+
+            <a href="{% url 'claims_list' %}">Claims</a>
+
             <a href="{% url 'create_item' %}">Report Item</a>
+
             <a href="{% url 'submit_feedback' %}">Feedback</a>
+
             <a href="{% url 'logout' %}">Logout</a>
+
         </div>
     </nav>
 
@@ -525,9 +537,11 @@
 
                 <select name="item_type" aria-label="Filter by item type">
                     <option value="">All Items</option>
+
                     <option value="LOST" {% if selected_type == 'LOST' %}selected{% endif %}>
                         Lost Items
                     </option>
+
                     <option value="FOUND" {% if selected_type == 'FOUND' %}selected{% endif %}>
                         Found Items
                     </option>
@@ -617,6 +631,7 @@
                             </p>
 
                             <div class="item-meta">
+
                                 <p>
                                     <strong>Location:</strong>
                                     {{ item.location }}
@@ -633,6 +648,7 @@
                                         {{ item.get_status_display }}
                                     </span>
                                 </p>
+
                             </div>
 
                             <div class="card-actions">
