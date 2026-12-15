@@ -205,7 +205,6 @@ def admin_update_claim_status(request, claim_id):
             id=claim.item_id
         )
 
-        # Only pending claims can be processed
         if claim.status != 'PENDING':
             messages.error(
                 request,
@@ -213,7 +212,6 @@ def admin_update_claim_status(request, claim_id):
             )
             return redirect('manage_claims')
 
-        # Do not process completed or closed items
         if item.status in ['RETURNED', 'RECEIVED', 'CLOSED']:
             messages.error(
                 request,
@@ -223,7 +221,6 @@ def admin_update_claim_status(request, claim_id):
 
         if new_status == 'APPROVED':
 
-            # Prevent multiple approved claims for the same item
             already_approved = Claim.objects.filter(
                 item=item,
                 status='APPROVED'
@@ -243,7 +240,16 @@ def admin_update_claim_status(request, claim_id):
 
         claim.save(update_fields=['status'])
 
-        # Update item status consistently
+        if new_status == 'APPROVED':
+            Claim.objects.filter(
+                item=item,
+                status='PENDING'
+            ).exclude(
+                id=claim.id
+            ).update(
+                status='REJECTED'
+            )
+
         from lostfound.views import sync_item_status
         sync_item_status(item)
 
@@ -253,8 +259,6 @@ def admin_update_claim_status(request, claim_id):
     )
 
     return redirect('manage_claims')
-
-
 # ==========================================
 # REPORT MANAGEMENT
 # ==========================================
