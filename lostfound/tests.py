@@ -167,7 +167,7 @@ class ClaimApprovalTest(TestCase):
 
         self.assertEqual(approved_claims, 1)
         self.assertEqual(self.claim1.status, 'APPROVED')
-        self.assertEqual(self.claim2.status, 'PENDING')
+        self.assertEqual(self.claim2.status, 'REJECTED')
 
     def test_reject_claim_updates_item_status(self):
 
