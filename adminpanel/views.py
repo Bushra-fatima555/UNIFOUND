@@ -4,6 +4,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import user_passes_test
 from django.views.decorators.http import require_POST
 from django.db.models import Q
+from django.db import transaction
 
 from accounts.models import StudentProfile
 from lostfound.models import Item, Claim, Feedback
@@ -187,27 +188,64 @@ def manage_claims(request):
 @require_POST
 def admin_update_claim_status(request, claim_id):
 
-    claim = get_object_or_404(Claim, id=claim_id)
-
     new_status = request.POST.get('status')
 
-    if new_status not in ['PENDING', 'APPROVED', 'REJECTED']:
-        messages.error(request, 'Invalid claim status.')
+    if new_status not in ['APPROVED', 'REJECTED']:
+        messages.error(request, 'Invalid claim action.')
         return redirect('manage_claims')
 
-    claim.status = new_status
-    claim.save()
+    with transaction.atomic():
 
-    if new_status == 'REJECTED':
+        claim = get_object_or_404(
+            Claim.objects.select_for_update().select_related('item'),
+            id=claim_id
+        )
 
-        other_active_claims = Claim.objects.filter(
-            item=claim.item,
-            status__in=['PENDING', 'APPROVED']
-        ).exists()
+        item = Item.objects.select_for_update().get(
+            id=claim.item_id
+        )
 
-        if not other_active_claims and claim.item.status == 'CLAIM_PENDING':
-            claim.item.status = 'ACTIVE'
-            claim.item.save()
+        # Only pending claims can be processed
+        if claim.status != 'PENDING':
+            messages.error(
+                request,
+                'This claim has already been processed.'
+            )
+            return redirect('manage_claims')
+
+        # Do not process completed or closed items
+        if item.status in ['RETURNED', 'RECEIVED', 'CLOSED']:
+            messages.error(
+                request,
+                'This item is already completed or closed.'
+            )
+            return redirect('manage_claims')
+
+        if new_status == 'APPROVED':
+
+            # Prevent multiple approved claims for the same item
+            already_approved = Claim.objects.filter(
+                item=item,
+                status='APPROVED'
+            ).exclude(id=claim.id).exists()
+
+            if already_approved:
+                messages.error(
+                    request,
+                    'Another claim for this item is already approved.'
+                )
+                return redirect('manage_claims')
+
+            claim.status = 'APPROVED'
+
+        elif new_status == 'REJECTED':
+            claim.status = 'REJECTED'
+
+        claim.save(update_fields=['status'])
+
+        # Update item status consistently
+        from lostfound.views import sync_item_status
+        sync_item_status(item)
 
     messages.success(
         request,

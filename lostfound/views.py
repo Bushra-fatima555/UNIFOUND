@@ -5,6 +5,7 @@ from django.contrib import messages
 from django.db import transaction
 from django.db.models import Q
 from django.core.paginator import Paginator
+from django.views.decorators.http import require_POST
 
 from .models import Item, Claim, Feedback
 from .forms import ItemForm, ClaimForm
@@ -275,82 +276,17 @@ def claim_requests(request, id):
         }
     )
 
-
 # Approve or Reject Claim
 @login_required
+@require_POST
 def update_claim_status(request, id):
 
-    if request.method != 'POST':
-        return redirect('claims_list')
+    messages.error(
+        request,
+        'Only Admin can approve or reject claim requests.'
+    )
 
-    with transaction.atomic():
-
-        claim = get_object_or_404(
-            Claim.objects.select_for_update(),
-            id=id
-        )
-
-        item = get_object_or_404(
-            Item.objects.select_for_update(),
-            id=claim.item_id
-        )
-
-        if item.user != request.user:
-            messages.error(request, 'You are not allowed to update this claim.')
-            return redirect('claims_list')
-
-        if claim.status != 'PENDING':
-            messages.error(request, 'This claim has already been processed.')
-            return redirect('claims_list')
-
-        if item.status in ['RETURNED', 'RECEIVED', 'CLOSED']:
-            messages.error(request, 'This item is already completed or closed.')
-            return redirect('claims_list')
-
-        action = request.POST.get('action')
-
-        if action == 'approve':
-
-            already_approved = Claim.objects.filter(
-                item=item,
-                status='APPROVED'
-            ).exclude(id=claim.id).exists()
-
-            if already_approved:
-                messages.error(
-                    request,
-                    'Another claim for this item is already approved.'
-                )
-            else:
-                claim.status = 'APPROVED'
-                claim.save(update_fields=['status'])
-
-                # Reject other pending claims for this item
-                Claim.objects.filter(
-                    item=item,
-                    status='PENDING'
-                ).exclude(id=claim.id).update(
-                    status='REJECTED'
-                )
-
-                sync_item_status(item)
-
-                messages.success(request, 'Claim approved successfully!')
-
-        elif action == 'reject':
-
-            claim.status = 'REJECTED'
-            claim.save(update_fields=['status'])
-
-            sync_item_status(item)
-
-            messages.success(request, 'Claim rejected successfully!')
-
-        else:
-            messages.error(request, 'Invalid claim action.')
-
-    return redirect('claims_list')
-
+    return redirect('item_list')
 
 # Confirm Item Return
 @login_required

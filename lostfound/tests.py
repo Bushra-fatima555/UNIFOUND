@@ -1,16 +1,18 @@
-from .forms import ItemForm
+
 from django.test import TestCase
 from django.contrib.auth import get_user_model
 from datetime import date
 
+from .forms import ItemForm
 from .models import Item, Claim
+
+
+User = get_user_model()
 
 
 class ItemModelTest(TestCase):
 
     def setUp(self):
-        User = get_user_model()
-
         self.user = User.objects.create_user(
             username="teststudent",
             password="testpassword123"
@@ -28,18 +30,19 @@ class ItemModelTest(TestCase):
 
     def test_item_creation(self):
         self.assertEqual(self.item.item_name, "Laptop")
+
     def test_item_name_with_only_spaces_is_invalid(self):
         form = ItemForm(data={
-        'item_name': '     ',
-        'item_type': 'LOST',
-        'category': 'Electronics',
-        'description': 'Black laptop',
-        'date': date.today().isoformat(),
-        'location': 'LCWU Library',
-    })
+            'item_name': '     ',
+            'item_type': 'LOST',
+            'category': 'Electronics',
+            'description': 'Black laptop',
+            'date': date.today().isoformat(),
+            'location': 'LCWU Library',
+        })
 
         self.assertFalse(form.is_valid())
-        self.assertIn('item_name', form.errors)    
+        self.assertIn('item_name', form.errors)
 
     def test_item_default_status(self):
         self.assertEqual(self.item.status, "ACTIVE")
@@ -51,8 +54,6 @@ class ItemModelTest(TestCase):
 class LoginRequiredTest(TestCase):
 
     def setUp(self):
-        User = get_user_model()
-
         self.user = User.objects.create_user(
             username="student",
             password="testpassword123"
@@ -98,7 +99,12 @@ class LoginRequiredTest(TestCase):
 class ClaimApprovalTest(TestCase):
 
     def setUp(self):
-        User = get_user_model()
+
+        self.admin = User.objects.create_user(
+            username="admin",
+            password="testpassword123",
+            is_staff=True
+        )
 
         self.owner = User.objects.create_user(
             username="owner",
@@ -145,16 +151,16 @@ class ClaimApprovalTest(TestCase):
 
     def test_only_one_claim_can_be_approved(self):
 
-        self.client.force_login(self.owner)
+        self.client.force_login(self.admin)
 
         self.client.post(
-            f'/lostfound/claim/{self.claim1.id}/update/',
-            {'action': 'approve'}
+            f'/admin-dashboard/update-claim/{self.claim1.id}/',
+            {'status': 'APPROVED'}
         )
 
         self.client.post(
-            f'/lostfound/claim/{self.claim2.id}/update/',
-            {'action': 'approve'}
+            f'/admin-dashboard/update-claim/{self.claim2.id}/',
+            {'status': 'APPROVED'}
         )
 
         self.claim1.refresh_from_db()
@@ -171,11 +177,11 @@ class ClaimApprovalTest(TestCase):
 
     def test_reject_claim_updates_item_status(self):
 
-        self.client.force_login(self.owner)
+        self.client.force_login(self.admin)
 
         self.client.post(
-            f'/lostfound/claim/{self.claim1.id}/update/',
-            {'action': 'reject'}
+            f'/admin-dashboard/update-claim/{self.claim1.id}/',
+            {'status': 'REJECTED'}
         )
 
         self.claim1.refresh_from_db()
@@ -186,16 +192,16 @@ class ClaimApprovalTest(TestCase):
 
     def test_item_becomes_active_after_all_claims_rejected(self):
 
-        self.client.force_login(self.owner)
+        self.client.force_login(self.admin)
 
         self.client.post(
-            f'/lostfound/claim/{self.claim1.id}/update/',
-            {'action': 'reject'}
+            f'/admin-dashboard/update-claim/{self.claim1.id}/',
+            {'status': 'REJECTED'}
         )
 
         self.client.post(
-            f'/lostfound/claim/{self.claim2.id}/update/',
-            {'action': 'reject'}
+           f'/admin-dashboard/update-claim/{self.claim2.id}/',
+            {'status': 'REJECTED'}
         )
 
         self.claim1.refresh_from_db()
@@ -285,7 +291,6 @@ class ClaimApprovalTest(TestCase):
 class ItemEditDeleteTest(TestCase):
 
     def setUp(self):
-        User = get_user_model()
 
         self.owner = User.objects.create_user(
             username="itemowner",

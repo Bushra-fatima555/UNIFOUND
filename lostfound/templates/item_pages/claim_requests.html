@@ -331,28 +331,11 @@
                 <span class="status">{{ claim.get_status_display }}</span>
             </div>
 
-            {% if claim.status == 'PENDING' %}
-
-                <form method="POST"
-                      action="{% url 'update_claim_status' claim.id %}">
-                    {% csrf_token %}
-
-                    <button type="submit"
-                            name="action"
-                            value="approve"
-                            class="approve">
-                        ✓ Approve Claim
-                    </button>
-
-                    <button type="submit"
-                            name="action"
-                            value="reject"
-                            class="reject">
-                        ✕ Reject Claim
-                    </button>
-                </form>
-
-            {% endif %}
+           {% if claim.status == 'PENDING' %}
+    <p class="student-info">
+        <strong>Waiting for Admin Verification</strong>
+    </p>
+{% endif %}
 
         </div>
 
