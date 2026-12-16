@@ -1,3 +1,4 @@
+
 import os
 from pathlib import Path
 import dj_database_url
@@ -18,6 +19,7 @@ ALLOWED_HOSTS = os.environ.get(
     "ALLOWED_HOSTS",
     "localhost,127.0.0.1"
 ).split(",")
+
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
     for origin in os.environ.get(
@@ -25,6 +27,7 @@ CSRF_TRUSTED_ORIGINS = [
     ).split(",")
     if origin.strip()
 ]
+
 
 # LOGIN SETTINGS
 
@@ -94,12 +97,11 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 
 # DATABASE
-
-# DATABASE
+# Use original database containing existing users and records
 
 DATABASES = {
     "default": dj_database_url.config(
-        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        default=f"sqlite:///{BASE_DIR.parent / 'db.sqlite3'}",
         conn_max_age=600,
         ssl_require=not DEBUG,
     )
@@ -134,8 +136,6 @@ USE_I18N = True
 
 USE_TZ = True
 
-
-# STATIC FILES
 
 # STATIC FILES
 
@@ -178,8 +178,8 @@ DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
 SESSION_ENGINE = "django.contrib.sessions.backends.db"
 
-SESSION_COOKIE_SECURE = False
-CSRF_COOKIE_SECURE = False
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
 
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
@@ -188,16 +188,20 @@ SESSION_COOKIE_SAMESITE = "Lax"
 # DEFAULT PRIMARY KEY
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+
 # PASSWORD RESET EMAIL BRANDING
 
 PASSWORD_RESET_TIMEOUT = 3600
 
 EMAIL_SUBJECT_PREFIX = "[UNIFOUND] "
-SESSION_COOKIE_SECURE = not DEBUG
-CSRF_COOKIE_SECURE = not DEBUG
+
+
 # Use simple static files storage during automated tests
+
 import sys
 
 if "test" in sys.argv:
